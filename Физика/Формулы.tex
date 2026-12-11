@@ -1,68 +1,275 @@
 \documentclass[12pt]{article}
 
 \input{../header.tex}
+\usepackage{needspace}
+
+% Столбцы таблиц формул: название | формула | обозначения и единицы
+\newcolumntype{N}{>{\raggedright\arraybackslash\hspace{0pt}}m{0.2\textwidth}}
+\newcolumntype{F}{>{\centering\arraybackslash}X}
+\newcolumntype{U}{>{\small\raggedright\arraybackslash}m{0.33\textwidth}}
+\renewcommand{\arraystretch}{1.9}
 
 \begin{document}
 	\tableofcontents
 	\setcounter{tocdepth}{3}
 	\newpage
-	\noindent
-	\textbf{Плотность.} $\rho = \frac{m}{V}$. $[\rho] = \frac{\text{кг}}{\text{м}^3}$.\\
-	\textbf{Вес.} $P = mg$. $[P] =$ Н.\\
-	\textbf{Внутренняя энергия.} $\sum E_{\text{к. мол.}} + E_{\text{п. взаим.}}$.\\
-	\textbf{Количество теплоты через теплоемкость.} $Q = C \varDelta t$.\\
-	\textbf{Количество теплоты через удельную теплоемкость.} $Q = c m \varDelta t$.\\
-	\textbf{Закон Ньютона-Рихмана.} $P = \alpha (t_{\text{тела}} - t_{\text{окр}})$.\\
-	\textbf{Закон Фурье.} $P = \frac{\alpha (t_1 - t_2)}{l}$.\\
-	\textbf{Закон Кулона.} $F = \frac{k \cdot |q_{1} \cdot q_{2}|}{\varepsilon \cdot R^{2}}$. $k = 9 \cdot 10^{9} \frac{\text{Н} \cdot \text{м}^{2}}{\text{Кл}^{2}}$, $\varepsilon$ - диэлектрическая проницаемость(в вакууме 1).\\
-	\textbf{Напряженность.} $E = \frac{F}{q} = \frac{k \cdot q}{r^{2}}$. $[E] = \frac{\text{В}}{\text{м}} = \frac{\text{Н}}{\text{Кл}}$.\\
-	\textbf{Потенциальная энергия в электрическом поле, действующий на точку.} $W = q \varphi$. $[\varphi] =$ В.\\
-	\textbf{Напряжение.} $U = \varphi_{1} - \varphi_{2} = I \cdot R = \frac{A}{q}$. $[U] = \text{В}$.\\
-	\textbf{Сила тока.} $I = \frac{q}{t} = \frac{U}{R}$. $[I] = A = \frac{\text{Кл}}{\text{с}}$.\\
-	\textbf{Сопротивление.} $R = \frac{U}{I} = \frac{\rho \cdot l}{S}$. $[R] = \frac{\text{В}}{\text{А}} = \text{Ом}$.\\
-	\textbf{Закон Ома.} $I \sim U$; $I = \frac{U}{R}$.\\
-	\textbf{Последовательное соединение резисторов.} $I_{\text{об}} = I_{1} = I_{2} = \dots$; $U_{\text{об}} = U_{1} + U_{2} + \dots$; $R_{\text{об}} = R_{1} + R_{2} + \dots$.\\
-	\textbf{Параллельное соединение резисторов.} $I_{\text{об}} = I_{1} + I_{2} + \dots$; $U_{\text{об}} = U_{1} = U_{2} = \dots$; $\frac{1}{R_{\text{об}}} = \frac{1}{R_{1}} + \frac{1}{R_{2}} + \dots$.\\
-	\textbf{Закон Джоуля-Ленца.} $Q = I^2Rt = \frac{U^2t}{R} = IUt$.\\
-	\textbf{Мощность электрического тока.} $P = I^2R = \frac{U^2}{R} = IU$.\\
-	\textbf{ЭДС(Электро-движущая сила).} $\varepsilon = \frac{A_{\text{ст}}}{q}$. $[\varepsilon] = \text{В}$.\\
-	\textbf{Закон Ома для участка цепи с источником.} $\Phi_{A} - \Phi_{B} + \varepsilon = I \cdot (R + r)$.\\
-	\textbf{Законы Кирхгофа:}
-	\begin{enumerate}
-		\item $\sum \limits_{i} \pm I_{i} = 0$.
-		\item $\sum \limits_{i} \pm \varepsilon_{i} = \sum \limits_{i} \pm I_{i} \cdot R_{i} + \sum \limits_{i} \pm I_{i} \cdot r_{i}$.
-	\end{enumerate}
-	\textbf{Шунты:}
-	\begin{itemize}
-		\item Амперметр. $R = \frac{R_{A}}{n - 1}$.
-		\item Вольтметр. $R = (n - 1) \cdot R_{V}$.
-	\end{itemize}
-	\textbf{Емкость конденсатора.} $c = \frac{q}{U} = \frac{\varepsilon_{0} \cdot \varepsilon \cdot S}{d}$. $[c] = \frac{\text{Кл}}{\text{В}} = \text{Ф}$; $\varepsilon_{0}$ - электрическая постоянная; $\varepsilon$ - диэлектрическая проницаемость, величина, которая показывает во сколько раз диэлектрик ослабевает электрическое поле. $\varepsilon_{0} = \frac{1}{4 \cdot \pi \cdot k} = 8.85 \cdot 10^{-12} \frac{\text{Ф}}{\text{м}}$.\\
-	\textbf{Сила Ампера.} $F_{A} = B \cdot I \cdot l \cdot \sin\alpha$. $\alpha$ - угол между линиями индукции магнитного поля и направлением тока.\\
-	\textbf{Сила Лоренца.} $F_{\text{Л}} = B \cdot q \cdot v \cdot \sin\alpha$. $\alpha$ - угол между линиями индукции магнитного поля и направлением скорости заряда.\\
-	\textbf{Поток вектора магнитной индукции.} $\text{Ф}_{\text{в}} = BS \cos\alpha$. $[\text{Ф}_{\text{в}}] =$ Вб.\\
-	\textbf{Индукция магнитного поля.} $B = \frac{F_{max}}{I \cdot l}$. $[B] = \text{Тл}$.\\
-	\textbf{Закон радиоактивного распада.} $N = \frac{N_{0}}{2^{\frac{t}{T}}}$. $T$ - время полураспада, $N_{0}$ - изначальное число атомов, $t$ - прошедшее время.\\
-	\textbf{Дефект масс.} $\varDelta m = M_{\text{п}} + M_{\text{н}} - M_{\text{я}}$.\\
-	\textbf{Формула фокусного расстояния линз.} $\pm \frac{1}{F} = \pm \frac{1}{d} \pm \frac{1}{f}$;\\
-	$F$ --- фокусное расстояние, $d$ --- расстояние от объекта до линзы, $f$ --- расстояние от изображения до линзы.\\
-	$\pm$ перед $\frac{1}{F}$ --- собирающая/рассеивающая линза, $\pm$ перед $\frac{1}{d}$ --- действительный/мнимый предмет, $\pm$ перед $\frac{1}{f}$ --- действительное/ мнимое изображение.\\
-	\textbf{Диоптрия.} $D = \frac{1}{F}$. $[D] =$ Дптр. $D_{\text{об}} = D_1 + D_2 + \dots$.\\
-	\textbf{Закон Снелиуса.} $n_1 \sin\alpha = n_2 \sin\beta$.
-	
-	
-	
-	
-	
+
+	\section{Базовые формулы.}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Механика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Плотность} &
+		$\rho = \dfrac{m}{V}$ &
+		$\rho$~--- кг/м$^3$; $m$~--- кг; $V$~--- м$^3$\\
+		\hline
+		\textbf{Вес} &
+		$P = mg$ &
+		$P$~--- Н; $g = 9.8$ м/с$^2$\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Тепловые явления}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Внутренняя энергия} &
+		$U = \sum E_{\text{к. мол.}} + \sum E_{\text{п. взаим.}}$ &
+		сумма кинетических энергий молекул и энергий их взаимодействия, Дж\\
+		\hline
+		\textbf{Количество теплоты через теплоёмкость} &
+		$Q = C \varDelta t$ &
+		$Q$~--- Дж; $C$~--- теплоёмкость тела, Дж/\textdegree C;\newline
+		$\varDelta t$~--- изменение температуры, \textdegree C\\
+		\hline
+		\textbf{Количество теплоты через удельную теплоёмкость} &
+		$Q = cm \varDelta t$ &
+		$c$~--- удельная теплоёмкость, Дж/(кг$\cdot$\textdegree C)\\
+		\hline
+		\textbf{Закон Ньютона--Рихмана} &
+		$P = \alpha (t_{\text{тела}} - t_{\text{окр}})$ &
+		$P$~--- мощность теплоотдачи, Вт;\newline
+		$\alpha$~--- коэффициент теплоотдачи тела, Вт/\textdegree C\\
+		\hline
+		\textbf{Закон Фурье} &
+		$P = \dfrac{\alpha (t_1 - t_2)}{l}$ &
+		$P$~--- тепловой поток, Вт; $l$~--- толщина слоя, м;\newline
+		$\alpha$~--- коэффициент (материал и площадь), Вт$\cdot$м/\textdegree C\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Постоянный электрический ток}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Сила тока} &
+		$I = \dfrac{q}{t}$ &
+		$I$~--- А $= \text{Кл}/\text{с}$; $q$~--- заряд, Кл\\
+		\hline
+		\textbf{Напряжение} &
+		$U = \varphi_1 - \varphi_2 = \dfrac{A}{q}$ &
+		$U$~--- В; $A$~--- работа поля, Дж\\
+		\hline
+		\textbf{Сопротивление} &
+		$R = \dfrac{U}{I} = \dfrac{\rho l}{S}$ &
+		$R$~--- Ом $= \text{В}/\text{А}$;\newline
+		$\rho$~--- удельное сопротивление, Ом$\cdot$м;\newline
+		$l$~--- длина, м; $S$~--- площадь сечения, м$^2$\\
+		\hline
+		\textbf{Закон Ома для участка цепи} &
+		$I = \dfrac{U}{R}$ &
+		$I \sim U$\\
+		\hline
+		\textbf{Последовательное соединение резисторов} &
+		$\begin{gathered}
+			I_{\text{об}} = I_1 = I_2 = \dots, \quad U_{\text{об}} = U_1 + U_2 + \dots, \\
+			R_{\text{об}} = R_1 + R_2 + \dots
+		\end{gathered}$ &
+		$I$~--- А; $U$~--- В; $R$~--- Ом\\
+		\hline
+		\textbf{Параллельное соединение резисторов} &
+		$\begin{gathered}
+			I_{\text{об}} = I_1 + I_2 + \dots, \quad U_{\text{об}} = U_1 = U_2 = \dots, \\
+			\dfrac{1}{R_{\text{об}}} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots
+		\end{gathered}$ &
+		$I$~--- А; $U$~--- В; $R$~--- Ом\\
+		\hline
+		\textbf{Закон Джоуля--Ленца} &
+		$Q = I^2 R t = \dfrac{U^2 t}{R} = IUt$ &
+		$Q$~--- теплота, Дж; $t$~--- с\\
+		\hline
+		\textbf{Мощность тока} &
+		$P = I^2 R = \dfrac{U^2}{R} = IU$ &
+		$P$~--- Вт\\
+		\hline
+		\textbf{ЭДС} &
+		$\varepsilon = \dfrac{A_{\text{ст}}}{q}$ &
+		$\varepsilon$~--- В; $A_{\text{ст}}$~--- работа сторонних сил, Дж\\
+		\hline
+		\textbf{Закон Ома для участка цепи с источником} &
+		$\varphi_A - \varphi_B + \varepsilon = I (R + r)$ &
+		$\varphi$~--- потенциал, В;\newline
+		$r$~--- внутреннее сопротивление источника, Ом\\
+		\hline
+		\textbf{Правила Кирхгофа} &
+		$\begin{gathered}
+			1)\ \sum\limits_i \pm I_i = 0, \\
+			2)\ \sum\limits_i \pm \varepsilon_i = \sum\limits_i \pm I_i R_i + \sum\limits_i \pm I_i r_i
+		\end{gathered}$ &
+		1)~--- для узла, 2)~--- для контура;\newline
+		$I$~--- А; $\varepsilon$~--- В; $R$, $r$~--- Ом\\
+		\hline
+		\textbf{Шунт к амперметру} &
+		$R = \dfrac{R_A}{n - 1}$ &
+		$R_A$~--- сопротивление амперметра, Ом;\newline
+		$n$~--- во сколько раз расширяем предел\\
+		\hline
+		\textbf{Добавочное сопротивление к вольтметру} &
+		$R = (n - 1) R_V$ &
+		$R_V$~--- сопротивление вольтметра, Ом\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Магнитное поле}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Индукция магнитного поля} &
+		$B = \dfrac{F_{\max}}{I l}$ &
+		$B$~--- Тл; $l$~--- длина проводника, м\\
+		\hline
+		\textbf{Сила Ампера} &
+		$F_A = B I l \sin\alpha$ &
+		$F_A$~--- Н;\newline
+		$\alpha$~--- угол между $\vec{B}$ и направлением тока\\
+		\hline
+		\textbf{Сила Лоренца} &
+		$F_{\text{Л}} = B |q| v \sin\alpha$ &
+		$F_{\text{Л}}$~--- Н; $v$~--- м/с;\newline
+		$\alpha$~--- угол между $\vec{B}$ и $\vec{v}$\\
+		\hline
+		\textbf{Поток магнитной индукции} &
+		$\Phi = B S \cos\alpha$ &
+		$\Phi$~--- Вб $= \text{Тл} \cdot \text{м}^2$; $S$~--- м$^2$;\newline
+		$\alpha$~--- угол между $\vec{B}$ и нормалью\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Оптика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Закон Снеллиуса} &
+		$n_1 \sin\alpha = n_2 \sin\beta$ &
+		$\alpha$~--- угол падения; $\beta$~--- угол преломления; $n$~--- безразмерный\\
+		\hline
+		\textbf{Формула тонкой линзы} &
+		$\pm \dfrac{1}{F} = \pm \dfrac{1}{d} \pm \dfrac{1}{f}$ &
+		$F$~--- фокусное расстояние, м;\newline
+		$d$, $f$~--- расстояния от линзы до предмета и до изображения, м;\newline
+		знаки: собирающая/рассеивающая линза, действительный/мнимый предмет, действительное/мнимое изображение\\
+		\hline
+		\textbf{Оптическая сила} &
+		$D = \dfrac{1}{F}, \quad D_{\text{об}} = D_1 + D_2 + \dots$ &
+		$D$~--- дптр $= \text{м}^{-1}$;\newline
+		сумма~--- для сложенных вплотную линз\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Ядерная физика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Закон радиоактивного распада} &
+		$N = \dfrac{N_0}{2^{\frac{t}{T}}}$ &
+		$N_0$~--- начальное число ядер;\newline
+		$T$~--- период полураспада, с; $t$~--- время, с\\
+		\hline
+		\textbf{Дефект масс} &
+		$\varDelta m = Z m_p + (A - Z) m_n - M_{\text{я}}$ &
+		$Z$~--- число протонов; $A$~--- массовое число;\newline
+		$m_p$, $m_n$, $M_{\text{я}}$~--- массы протона, нейтрона и ядра, кг или а.е.м.\\
+	\end{xltabular}
+
 	\section{9 класс.}
-	\textbf{Скорость.} $V = \frac{S}{t}$. $[V] = \frac{\text{м}}{\text{с}}$.\\
-	\textbf{Ускорение.} $a = \frac{\varDelta V}{\varDelta t}$. $[a] = \frac{\text{м}}{\text{с}^2}$.\\
-	\textbf{Формулы с ускорением:}
-	\begin{itemize}
-		\item $V_x = V_{0x} + a_xt$.
-		\item $S_x = V_{0x}t \pm \frac{a_xt^2}{2}$.
-		\item $x = x_0 + V_{0x}t + \frac{a_xt^2}{2}$.
-	\end{itemize}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Кинематика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Скорость} &
+		$V = \dfrac{S}{t}$ &
+		$V$~--- м/с; $S$~--- путь, м; $t$~--- с\\
+		\hline
+		\textbf{Ускорение} &
+		$a = \dfrac{\varDelta V}{\varDelta t}$ &
+		$a$~--- м/с$^2$\\
+		\hline
+		\textbf{Равноускоренное движение} &
+		$\begin{gathered}
+			V_x = V_{0x} + a_x t, \\
+			S_x = V_{0x} t + \dfrac{a_x t^2}{2}, \\
+			x = x_0 + V_{0x} t + \dfrac{a_x t^2}{2}
+		\end{gathered}$ &
+		$V_x$, $V_{0x}$~--- проекции скорости, м/с;\newline
+		$a_x$~--- проекция ускорения, м/с$^2$;\newline
+		$S_x$~--- проекция перемещения, м; $x$~--- координата, м\\
+		\hline
+		\textbf{Нормальное ускорение} &
+		$a_{\text{н}} = \dfrac{V^2}{R}$ &
+		$R$~--- радиус окружности, м\\
+		\hline
+		\textbf{Угловая скорость} &
+		$\omega = \lim\limits_{\varDelta t \rightarrow 0} \dfrac{\varDelta \varphi}{\varDelta t}$ &
+		$\omega$~--- рад/с; $\varphi$~--- угол поворота, рад\\
+		\hline
+		\textbf{Период} &
+		$T = \dfrac{2 \pi R}{V} = \dfrac{2 \pi}{\omega}$ &
+		$T$~--- с\\
+		\hline
+		\textbf{Частота} &
+		$\nu = \dfrac{1}{T}$ &
+		$\nu$~--- Гц $= \text{с}^{-1}$\\
+		\hline
+		\textbf{Связь линейной и угловой скорости} &
+		$V = \omega R$ &
+		$V$~--- м/с; $\omega$~--- рад/с; $R$~--- м\\
+		\hline
+		\textbf{Преобразование Галилея} &
+		$\vec{V}_{\text{абс}} = \vec{V}_{\text{отн}} + \vec{V}_{\text{пер}}$ &
+		скорости, м/с: абсолютная, относительная, переносная\\
+	\end{xltabular}
 	%Тело брошено с высоты $h$ под углом $\alpha$ со скоростью $V_0$.
 	%\begin{enumerate}
 	%	\item \textbf{Траектория.} $y = h_0 + x \tg\alpha - \frac{gx^2}{2V_0^2\cos^2\alpha}$.
@@ -72,136 +279,644 @@
 	%	\item $V_{\text{к}} = \sqrt{V_0^2 + 2gh_0}$.
 	%	\item \textbf{Угол падения.} $\cos\beta = \frac{V_x}{V_{\text{к}}} = \frac{V_0 \cos\alpha}{\sqrt{2gh_0 + V_0^2}}$.
 	%\end{enumerate}
-	\textbf{Нормальное ускорение.} $a_{\text{н}} = \frac{V^2}{R}$.\\
-	\textbf{Углова скорость.} $\omega = \lim_{\varDelta t \rightarrow 0} \frac{\varDelta \varphi}{\varDelta t}$. $[\omega] = \frac{\text{рад}}{\text{с}}$.\\
-	\textbf{Период.} $T = \frac{2 \pi R}{V} = \frac{2 \pi}{\omega}$. $[T] =$ с.\\
-	\textbf{Формула связи линейной скорости с угловой.} $V = \omega R$.\\
-	\textbf{Частота.} $\nu = \frac{1}{T}$. $[\nu] =$ Гц.\\
-	\textbf{Преобразование Галилея.} $\vec{V_{\text{абс}}} = \vec{V_{\text{относ}}} + \vec{V_{\text{пер}}}$.\\
-	\textbf{Второй закон Ньютона.} $\sum\vec{F} = m\vec{a}$.\\
-	\textbf{Сила трения.} $F_{\text{тр}} = N \mu$.\\
-	\textbf{Закон Гука.} $F_{\text{упр}} = -k \varDelta x$.\\
-	\textbf{Параллельное соединение пружин.} $k_{\text{об}} = k_1 + k_2 + \dots$.\\
-	\textbf{Последовательное соединение пружин.} $\frac{1}{k_{\text{об}}} = \frac{1}{k_1} + \frac{1}{k_2} + \dots$.\\
-	\textbf{Кинетическая энергия.} $E_{\text{к}} = \frac{mV^2}{2}$.\\
-	\textbf{Потенциальная энергия.} $E_{\text{п}} = mgh$.\\
-	\textbf{Потенциальная энергия пружины.} $E_{\text{п}} = -\frac{k \varDelta x^2}{2}$.\\
-	\textbf{Механическое напряжение.} $\sigma = \frac{F}{S} = \varepsilon \cdot \frac{kl_0}{S} = E \cdot |\varepsilon|$. $[\sigma] = \frac{\text{Н}}{\text{м}^2} = \text{Па}$.\\
-	\textbf{Модуль Юнга}. $E = \frac{kl_0}{S}$. $[E] =$ Па.\\
-	\textbf{Закон всемирного тяготения.} $F_{\text{грав}} = \frac{GM_1M_2}{R^2}$.\\
-	\textbf{Ускорение свободного падения.} $F = G \frac{Mm}{R^2} \rightarrow G \frac{M}{R^2} = g = 9.8$. $G = 6.67 \cdot 10^{-11} \frac{\text{Н} \cdot \text{м}^2}{\text{кг}^2}$.\\
-	\textbf{Сила инерции.} $\vec{F}_{\text{и}} = -m \cdot \vec{a}_{\text{пер}}$.\\
-	\textbf{Импульс.} $p = m \cdot V; [p] = \frac{\text{кг} \cdot \text{м}}{\text{с}}$.\\
-	\textbf{Второй закон Ньютона в импульсной форме.} $\vec{F} \varDelta t = \varDelta \vec{p} \rightarrow \vec{F} = \frac{\varDelta \vec{p}}{\varDelta t}$.\\
-	\textbf{Закон изменения импульса системы.} $\varDelta \vec{p}_{\text{сис}} = \vec{F}_{\text{внеш}} \cdot \varDelta t$.\\
-	\textbf{Уравнение Мещерского.} $\vec{F}_{p} = -\mu \vec{u}$.\\
-	\textbf{Механическая работа.} $A = Fl \cdot \cos \alpha = \vec{F} \cdot \vec{l}$. $\alpha$~--- угол между силой и вектором перемещения. $[A] =$ Дж.\\
-	\textbf{Мощность.} $P = \frac{A}{t} = FV \cdot \cos \alpha = \vec{F} \cdot \vec{V}$. $[P] =$ Вт.\\
-	\textbf{Работа силы упругости.} $A = -\varDelta E_{\text{п}} = \frac{k (\varDelta x)^2}{2}$.\\
-	\textbf{Потенциальная энергия силы тяготения.}
-	$E_{\text{п}} = \frac{GM_1M_2}{R}$.\\
-	\textbf{Формула координаты центра масс.} $x_c = \frac{\sum\limits_i m_i x_i}{m} = \frac{\sum\limits_i m_i x_i}{\sum\limits_i m_i}$. $y_c = \frac{\sum\limits_i m_i y_i}{m} = \frac{\sum\limits_i m_i y_i}{\sum\limits_i m_i}$. $z_c = \frac{\sum\limits_i m_i z_i}{m} = \frac{\sum\limits_i m_i z_i}{\sum\limits_i m_i}$. $\vec{r_c} = \frac{\sum\limits_i m_i \vec{r_i}}{m} = \frac{\sum\limits_i m_i \vec{r_i}}{\sum\limits_i m_i}$.\\
-	\textbf{КПД.} $\eta = \frac{A_{\text{пол}}}{A_{\text{зат}}} \cdot 100\%$.\\
-	\textbf{Теорема о движении центра масс.} $m \vec{a}_c = \vec{F}_{\text{внеш}}$.\\
-	\textbf{Момент.} $M = Fl$.\\
-	\textbf{Основное уравнение динамики вращательного движения.} $I (\text{кг} \cdot \text{м}^2)$ $\cdot$ $\beta (\frac{\text{рад}}{\text{с}^2}) = \sum M (\text{Н} \cdot \text{м})$.\\
-	\textbf{Энергия вращательного движения тела.} $E = \frac{I\omega^2}{2}$.\\
-	\textbf{Гармонические колебания.} Толкнули: $x = A \sin (\frac{2\pi}{T} t)$; отпустили: $x = A \cos (\frac{2\pi}{T} t)$.\\
-	\textbf{Период математического маятника.} $T = 2\pi\sqrt{\frac{l}{g}}$.\\
-	\textbf{Период для пружинного маятника.} $T = 2\pi\sqrt{\frac{m}{k}}$.\\
-	\textbf{Длина волны.} $\lambda = VT$.\\
-	\textbf{Давление.} $p = \frac{F}{S}$. $[p] =$ Па.\\
-	\textbf{Давление столба жидкости.} $p = \rho g h$.\\
-	\textbf{Сила Архимеда.} $F_{\text{арх}} = \rho g V$.\\
-	\textbf{Уравнение неразрывности струи (для несжимаемой жидкости).} $S_1V_1 = S_2V_2$.\\
-	\textbf{Закон Бернулли.} $p_1 + \frac{\rho V_1^2}{2} + \rho g h_1 = p_2 + \frac{\rho V_2^2}{2} + \rho g h_2 = const$.\\
-	\textbf{Скорость воды с помощью двух сапожков.} $V = \sqrt{\frac{2(p_2 - p_1)}{\rho}}$.\\
-	\textbf{Вязкое трение.}	$F = \frac{\eta V S}{h}$, $[\eta] = \frac{\text{кг}}{\text{с} \cdot \text{м}}$.
+
+	\Needspace*{10\baselineskip}
+	\subsection{Динамика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Второй закон Ньютона} &
+		$\sum \vec{F} = m \vec{a}$ &
+		$F$~--- Н; $m$~--- кг; $a$~--- м/с$^2$\\
+		\hline
+		\textbf{Сила трения} &
+		$F_{\text{тр}} = \mu N$ &
+		$\mu$~--- коэффициент трения, безразмерный;\newline
+		$N$~--- сила реакции опоры, Н\\
+		\hline
+		\textbf{Закон Гука} &
+		$F_{\text{упр}} = -k \varDelta x$ &
+		$k$~--- жёсткость, Н/м; $\varDelta x$~--- удлинение, м\\
+		\hline
+		\textbf{Параллельное соединение пружин} &
+		$k_{\text{об}} = k_1 + k_2 + \dots$ &
+		$k$~--- Н/м\\
+		\hline
+		\textbf{Последовательное соединение пружин} &
+		$\dfrac{1}{k_{\text{об}}} = \dfrac{1}{k_1} + \dfrac{1}{k_2} + \dots$ &
+		$k$~--- Н/м\\
+		\hline
+		\textbf{Закон всемирного тяготения} &
+		$F = \dfrac{G M_1 M_2}{R^2}$ &
+		$G = 6.67 \cdot 10^{-11}$ Н$\cdot$м$^2$/кг$^2$;\newline
+		$R$~--- расстояние между центрами, м\\
+		\hline
+		\textbf{Ускорение свободного падения} &
+		$g = \dfrac{GM}{R^2}$ &
+		$M$, $R$~--- масса и радиус планеты;\newline
+		у Земли $g = 9.8$ м/с$^2$\\
+		\hline
+		\textbf{Сила инерции} &
+		$\vec{F}_{\text{и}} = -m \vec{a}_{\text{пер}}$ &
+		$a_{\text{пер}}$~--- ускорение системы отсчёта, м/с$^2$\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Импульс, работа, энергия}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Импульс} &
+		$\vec{p} = m \vec{V}$ &
+		$p$~--- кг$\cdot$м/с\\
+		\hline
+		\textbf{Второй закон Ньютона в импульсной форме} &
+		$\vec{F} \varDelta t = \varDelta \vec{p}, \quad \vec{F} = \dfrac{\varDelta \vec{p}}{\varDelta t}$ &
+		$F \varDelta t$~--- импульс силы, Н$\cdot$с\\
+		\hline
+		\textbf{Закон изменения импульса системы} &
+		$\varDelta \vec{p}_{\text{сис}} = \vec{F}_{\text{внеш}} \varDelta t$ &
+		$F_{\text{внеш}}$~--- сумма внешних сил, Н\\
+		\hline
+		\textbf{Реактивная сила (уравнение Мещерского)} &
+		$\vec{F}_{\text{р}} = -\mu \vec{u}$ &
+		$\mu$~--- расход массы, кг/с;\newline
+		$\vec{u}$~--- скорость истечения относительно ракеты, м/с\\
+		\hline
+		\textbf{Механическая работа} &
+		$A = F l \cos\alpha = \vec{F} \cdot \vec{l}$ &
+		$A$~--- Дж; $l$~--- перемещение, м;\newline
+		$\alpha$~--- угол между силой и перемещением\\
+		\hline
+		\textbf{Мощность} &
+		$P = \dfrac{A}{t} = F V \cos\alpha = \vec{F} \cdot \vec{V}$ &
+		$P$~--- Вт\\
+		\hline
+		\textbf{Кинетическая энергия} &
+		$E_{\text{к}} = \dfrac{m V^2}{2}$ &
+		$E_{\text{к}}$~--- Дж\\
+		\hline
+		\textbf{Потенциальная энергия в поле тяжести} &
+		$E_{\text{п}} = mgh$ &
+		$h$~--- высота, м; $E_{\text{п}}$~--- Дж\\
+		\hline
+		\textbf{Потенциальная энергия пружины} &
+		$E_{\text{п}} = \dfrac{k \varDelta x^2}{2}$ &
+		$\varDelta x$~--- деформация, м\\
+		\hline
+		\textbf{Работа силы упругости} &
+		$A = -\varDelta E_{\text{п}} = \dfrac{k x_1^2}{2} - \dfrac{k x_2^2}{2}$ &
+		$x_1$, $x_2$~--- начальная и конечная деформации, м\\
+		\hline
+		\textbf{Потенциальная энергия тяготения} &
+		$E_{\text{п}} = -\dfrac{G M_1 M_2}{R}$ &
+		$E_{\text{п}}$~--- Дж; ноль на бесконечности\\
+		\hline
+		\textbf{КПД} &
+		$\eta = \dfrac{A_{\text{пол}}}{A_{\text{зат}}} \cdot 100\%$ &
+		$A_{\text{пол}}$, $A_{\text{зат}}$~--- полезная и затраченная работа, Дж\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Центр масс, статика и вращение}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Центр масс} &
+		$\vec{r}_c = \dfrac{\sum\limits_i m_i \vec{r}_i}{\sum\limits_i m_i}, \quad x_c = \dfrac{\sum\limits_i m_i x_i}{\sum\limits_i m_i}$ &
+		$y_c$, $z_c$~--- аналогично; координаты~--- м\\
+		\hline
+		\textbf{Теорема о движении центра масс} &
+		$m \vec{a}_c = \vec{F}_{\text{внеш}}$ &
+		$a_c$~--- ускорение центра масс, м/с$^2$\\
+		\hline
+		\textbf{Момент силы} &
+		$M = F l$ &
+		$M$~--- Н$\cdot$м; $l$~--- плечо силы, м\\
+		\hline
+		\textbf{Основное уравнение динамики вращательного движения} &
+		$I \beta = \sum M$ &
+		$I$~--- момент инерции, кг$\cdot$м$^2$;\newline
+		$\beta$~--- угловое ускорение, рад/с$^2$;\newline
+		$M$~--- Н$\cdot$м\\
+		\hline
+		\textbf{Энергия вращательного движения} &
+		$E = \dfrac{I \omega^2}{2}$ &
+		$E$~--- Дж; $\omega$~--- рад/с\\
+		\hline
+		\textbf{Относительная деформация} &
+		$|\varepsilon| = \dfrac{|\varDelta l|}{l_0}$ &
+		$l_0$~--- начальная длина, м; $\varepsilon$~--- безразмерная\\
+		\hline
+		\textbf{Механическое напряжение} &
+		$\sigma = \dfrac{F}{S} = E |\varepsilon|$ &
+		$\sigma$~--- Па $= \text{Н}/\text{м}^2$; $S$~--- площадь сечения, м$^2$\\
+		\hline
+		\textbf{Модуль Юнга} &
+		$E = \dfrac{k l_0}{S}$ &
+		$E$~--- Па\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Колебания и волны}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Гармонические колебания} &
+		$\begin{gathered}
+			\text{толкнули: } x = A \sin \left( \dfrac{2\pi}{T} t \right), \\
+			\text{отпустили: } x = A \cos \left( \dfrac{2\pi}{T} t \right)
+		\end{gathered}$ &
+		$x$~--- смещение, м; $A$~--- амплитуда, м;\newline
+		$T$~--- период, с\\
+		\hline
+		\textbf{Период математического маятника} &
+		$T = 2\pi \sqrt{\dfrac{l}{g}}$ &
+		$l$~--- длина нити, м\\
+		\hline
+		\textbf{Период пружинного маятника} &
+		$T = 2\pi \sqrt{\dfrac{m}{k}}$ &
+		$m$~--- кг; $k$~--- Н/м\\
+		\hline
+		\textbf{Длина волны} &
+		$\lambda = V T$ &
+		$\lambda$~--- м; $V$~--- скорость волны, м/с\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Гидростатика и гидродинамика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Давление} &
+		$p = \dfrac{F}{S}$ &
+		$p$~--- Па $= \text{Н}/\text{м}^2$\\
+		\hline
+		\textbf{Давление столба жидкости} &
+		$p = \rho g h$ &
+		$\rho$~--- плотность жидкости, кг/м$^3$; $h$~--- м\\
+		\hline
+		\textbf{Сила Архимеда} &
+		$F_{\text{арх}} = \rho g V$ &
+		$V$~--- объём погружённой части, м$^3$\\
+		\hline
+		\textbf{Уравнение неразрывности струи} &
+		$S_1 V_1 = S_2 V_2$ &
+		для несжимаемой жидкости;\newline
+		$S$~--- м$^2$; $V$~--- м/с\\
+		\hline
+		\textbf{Закон Бернулли} &
+		$p_1 + \dfrac{\rho V_1^2}{2} + \rho g h_1 = p_2 + \dfrac{\rho V_2^2}{2} + \rho g h_2$ &
+		$p$~--- Па; $V$~--- м/с; $h$~--- м\\
+		\hline
+		\textbf{Скорость воды с помощью двух сапожков} &
+		$V = \sqrt{\dfrac{2 (p_2 - p_1)}{\rho}}$ &
+		$p_1$, $p_2$~--- давления, Па\\
+		\hline
+		\textbf{Вязкое трение} &
+		$F = \dfrac{\eta V S}{h}$ &
+		$\eta$~--- вязкость, кг/(м$\cdot$с) $=$ Па$\cdot$с;\newline
+		$h$~--- толщина слоя, м\\
+	\end{xltabular}
+
 	\section{10 класс.}
-	\textbf{Относительная молекулярная масса.} $M_r = \frac{m_0}{\frac{1}{12} m_{0C}} = \text{аем}$.\\
-	\textbf{Количество вещества.} $\nu = \frac{N}{N_a}$, $N_a = 6.02 \cdot 10^{23} \text{ моль}^{-1}$.\\
-	\textbf{Основное уравнение МКТ.} $p = \dfrac{1}{3} m_0 n \overline{\mathcal{V}^2}$, $[n] = \text{м}^{-3}$.\\
-	\textbf{Следствие из основного уравнения МКТ (основное уравнение МКТ в энергетической форме).} $p = \dfrac{2}{3} n \overline{E}$.\\
-	\textbf{Формула связи средней кинетической энергии молекулы с температурой.} $\overline{E} = \dfrac{3}{2}kT$, $k = 1.38 \cdot 10^{-23} \dfrac{\text{Дж}}{\text{К}}$.\\
-	\textbf{Формула среднеквадратичной скорости молекул.} $\overline{\mathcal{V}^2} = \dfrac{3kT}{m}$.\\
-	\textbf{Уравнением состояния идеального газа в молекулярной форме.} $p = nkT$.\\
-	\textbf{Уравнение Менделеева-Клапейрона.} $pV = \nu RT$, $R = 8.314 \dfrac{\text{Дж}}{\text{моль} \cdot \text{К}}$.\\
-	\textbf{Функция распределения Максвелла.} $\varDelta N = N \cdot f(\mathcal{V}_x, \mathcal{V}_y, \mathcal{V}_z) \cdot \varDelta \mathcal{V}_x \varDelta \mathcal{V}_y \varDelta \mathcal{V}_z$.\\
-	\textbf{Функция распределения по вектору скорости.} $f(\mathcal{V}_x, \mathcal{V}_y, \mathcal{V}_z) = \left( \dfrac{m_0}{2 \pi kT} \right)^{\frac{3}{2}} \cdot e^{- \frac{m_0(\mathcal{V}_x^2 + \mathcal{V}_y^2 + \mathcal{V}_z^2)}{2kT}}$.\\
-	\textbf{Распределение по модулю скорости.} $\varDelta N = N \cdot 4 \pi \mathcal{V}^2 \left( \dfrac{m_0}{2 \pi kT} \right)^{\frac{3}{2}} \cdot e^{- \frac{m_0\mathcal{V}^2}{2kT}} \cdot \varDelta \mathcal{V}$.\\
-	\textbf{Наиболее вероятная скорость.} $\mathcal{V} = \sqrt{\dfrac{2kT}{m_0}}$.\\
-	\textbf{Уравнение Ван дер Вальса.} $(p + \dfrac{a}{V^2})(V - b) = \nu RT$.\\
-	\textbf{Абсолютная плотность воздуха.} $\rho_{\text{абс}} = \dfrac{m_{H_2O}}{V}$.\\
-	\textbf{Относительная влажность.} $\varphi = \dfrac{\rho_{\text{абс}}}{\rho_{\text{нп}(t)}} \cdot 100 \% = \dfrac{p_{H_2O}}{p_{\text{нп}(t)}} \cdot 100 \%$.\\
-	\textbf{Внутренняя энергия газа.} $U = \dfrac{i}{2} \nu R T$.\\
-	\textbf{Работа газа.} $A = p \varDelta V$.\\
-	\textbf{Первое начало термодинамики.} $Q = A_{\text{тела}} + \varDelta U$.\\
-	\textbf{Теплоемкости.}
-	\begin{enumerate}
-		\item $c = \dfrac{Q}{m \varDelta T}$.
-		\item Изохорный процесс.\\
-		$c = \dfrac{\frac{i}{2} R}{M}$.\\
-		$c_{M_V} = c \cdot M = \dfrac{iR}{2}.$
-		\item Изобарный процесс.\\
-		$c = \left( \dfrac{i}{2} + 1 \right) \dfrac{R}{M}$.\\
-		$c_{M_p} = \left( \dfrac{i}{2} + 1 \right) R = c_{M_V} + R$~--- соотношение Майера.
-		\item Изотермический процесс.\\
-		$c \rightarrow \infty$.
-		\item Адиабатный процесс.\\
-		$c = 0$.
-	\end{enumerate}
-	\textbf{Коэффициент Пуассона.} $\gamma = \dfrac{c_{M_p}}{c_{M_V}} = \dfrac{i + 2}{i}$.\\
-	\textbf{Константные соотношения.}
-	\begin{enumerate}
-		\item $pV^\gamma = const$.
-		\item $Tp^{\frac{1 - \gamma}{\gamma}} = const$.
-		\item $TV^{\gamma - 1} = const$.
-	\end{enumerate}
-	\textbf{КПД.} $\eta = \dfrac{A}{Q_{\text{н}}} = \dfrac{Q_{\text{н}} - Q_{\text{х}}}{Q_{\text{н}}} = 1 - \dfrac{Q_{\text{х}}}{Q_{\text{н}}}$.\\
-	\textbf{Теорема Карно.} $\eta = \dfrac{T_1 - T_2}{T_1}$.\\
-	\textbf{Холодильный коэффициент.} $\xi = \dfrac{Q_{\text{х}}}{A} = \dfrac{T_2}{T_1 - T_2}$.\\
-	\textbf{Коэффициент поверхностного натяжения.} $\sigma = \dfrac{W_{\text{пов}}}{S}$, $\dfrac{\text{Дж}}{\text{м}^2}$.\\
-	\textbf{Сила поверхностного натяжения.} $F = \sigma P$.\\
-	\textbf{Формула Жюрена} (определяет высоту, на которую поднимается жидкость в капилляре). $h = \dfrac{2 \sigma}{\rho g r}$.\\
-	\textbf{Избыточное давление Лапласа под искривленной поверхностью.} $p = \dfrac{2 \sigma}{r}$.\\
-	\textbf{Закон линейного теплового расширения.} $l = l_0 (1 + \alpha \varDelta t)$, $[\alpha] = \dfrac{1}{\text{\textdegree} C}$.\\
-	\textbf{Механическое напряжение.} $\sigma = \frac{F}{S} = \varepsilon \cdot \frac{kl_0}{S} = E \cdot |\varepsilon|$. $[\sigma] = \frac{\text{Н}}{\text{м}^2} = \text{Па}$.\\
-	\textbf{Относительная деформация.} $|\varepsilon| = \dfrac{|\varDelta l|}{l_0}$.\\
-	\textbf{Модуль Юнга.} $E = \frac{kl_0}{S}$. $[E] =$ Па.\\
-	\textbf{Закон Кулона.} $F = \dfrac{k |q_1| |q_2|}{\varepsilon r^2}, \, k = 9 \cdot 10^9 \, \dfrac{\text{Н} \cdot \text{м}^2}{\text{Кл}^2}$.\\
-	\textbf{Напряженность, $E \, \dfrac{\text{В}}{\text{м}}$.} $\vec{E} = \dfrac{\vec{F}}{q_0}$. Для точечного заряда напряженность равна $\dfrac{kQ}{\varepsilon r^2}$.\\
-	\textbf{Поток вектора напряженности электрического поля, $\Phi_{E} \, \text{В} \cdot \text{м}$.} $\varDelta \Phi_{E} = E \cdot \varDelta S \cdot \cos \theta$, где $\theta$~--- угол между $\vec{E}$ и $\vec{n}$.\\
-	\textbf{Телесный угол, $\Omega \, \text{стерадианы (ср)}$.} $\Omega = \dfrac{S}{R^2}$.\\
-	\textbf{Поверхностная плотность заряда, $\sigma \, \dfrac{\text{Кл}}{\text{м}}$.} $\sigma = \dfrac{q}{S}$.\\
-	\textbf{Напряженность электрического поля бесконечной равномерно заряженной плоскости.} $E = 2 \pi k \sigma = \dfrac{\sigma}{2 \varepsilon_0}$.\\
-	\textbf{Работа, $A \, \text{Дж}$.} $A = F l \cos \alpha = q E l \cos \alpha$.\\
-	\textbf{Потенциал, $\varphi \, \text{В}$.} $\varphi = \dfrac{W}{q}$.\\
-	\textbf{Связь между напряженностью однородного электрического поля и разностью потенциалов (напряжением).} $\underbrace{\varphi_1 - \varphi_2}_U = El$.\\
-	\textbf{Потенциал электрического поля точечного заряда.} $\varphi = \dfrac{kQ}{r}$.\\
-	\textbf{Энергия взаимодействия, $W \, \text{Дж}$.} $W = \dfrac{kQq}{r}$.\\
-	\textbf{Емкость конденсатора, $c \, \text{Ф}$.} $c = \dfrac{q}{U} = \dfrac{\varepsilon \varepsilon_0 S}{d}$; $\varepsilon_0 = \dfrac{1}{4 \pi k} = 8.85 \cdot 10^{-12} \dfrac{\text{Кл}^2}{\text{Н} \cdot \text{м}^2}$.\\
-	\textbf{Энергия конденсатора.} $W = \dfrac{c U^2}{2}$.\\
-	\textbf{Последовательное соединение.}
-	$$
-	\dfrac{1}{c_{\text{об}}} = \dfrac{1}{c_1} + \dfrac{1}{c_2} + \dots
-	$$
-	$$
-	q_{\text{об}} = q_1 = q_2 = \dots
-	$$
-	$$
-	U_{\text{об}} = U_1 + U_2 + \dots
-	$$
-	\textbf{Параллельное соединение.}
-	$$
-	c_{\text{об}} = c_1 + c_2 + \dots
-	$$
-	$$
-	q_{\text{об}} = q_1 + q_2 + \dots
-	$$
-	$$
-	U_{\text{об}} = U_1 = U_2 = \dots
-	$$
-	\textbf{Проводимость.} $G = \dfrac{I}{U}$; $[G] =$ См.\\
-	\textbf{Электро-химический эквивалент} $k = \dfrac{M}{N_a e z}$, $[k] = \dfrac{\text{кг}}{\text{Кл}}$.\\
-	\textbf{Электролиза Фарадея} $m = k I \varDelta t$.
+
+	\Needspace*{10\baselineskip}
+	\subsection{Молекулярно-кинетическая теория}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Относительная молекулярная масса} &
+		$M_r = \dfrac{m_0}{\frac{1}{12} m_{0C}}$ &
+		безразмерная, численно равна массе молекулы в а.е.м.\\
+		\hline
+		\textbf{Количество вещества} &
+		$\nu = \dfrac{N}{N_A}$ &
+		$\nu$~--- моль;\newline
+		$N_A = 6.02 \cdot 10^{23}$ моль$^{-1}$\\
+		\hline
+		\textbf{Основное уравнение МКТ} &
+		$p = \dfrac{1}{3} m_0 n \overline{\mathcal{V}^2}$ &
+		$m_0$~--- масса молекулы, кг;\newline
+		$n$~--- концентрация, м$^{-3}$\\
+		\hline
+		\textbf{Основное уравнение МКТ в энергетической форме} &
+		$p = \dfrac{2}{3} n \overline{E}$ &
+		$\overline{E}$~--- средняя кинетическая энергия молекулы, Дж\\
+		\hline
+		\textbf{Средняя кинетическая энергия и температура} &
+		$\overline{E} = \dfrac{3}{2} k T$ &
+		$k = 1.38 \cdot 10^{-23}$ Дж/К;\newline
+		$T$~--- К\\
+		\hline
+		\textbf{Средний квадрат скорости молекул} &
+		$\overline{\mathcal{V}^2} = \dfrac{3 k T}{m_0}$ &
+		$\overline{\mathcal{V}^2}$~--- м$^2$/с$^2$\\
+		\hline
+		\textbf{Уравнение состояния в молекулярной форме} &
+		$p = n k T$ &
+		$p$~--- Па\\
+		\hline
+		\textbf{Уравнение Менделеева--Клапейрона} &
+		$p V = \nu R T$ &
+		$R = 8.314$ Дж/(моль$\cdot$К)\\
+		\hline
+		\textbf{Функция распределения Максвелла} &
+		$\varDelta N = N f(\mathcal{V}_x, \mathcal{V}_y, \mathcal{V}_z) \, \varDelta \mathcal{V}_x \varDelta \mathcal{V}_y \varDelta \mathcal{V}_z$ &
+		$\varDelta N$~--- число молекул с проекциями скорости в заданных интервалах\\
+		\hline
+		\textbf{Распределение по вектору скорости} &
+		$f = \left( \dfrac{m_0}{2 \pi k T} \right)^{\frac{3}{2}} e^{- \frac{m_0 (\mathcal{V}_x^2 + \mathcal{V}_y^2 + \mathcal{V}_z^2)}{2 k T}}$ &
+		$f$~--- (с/м)$^3$\\
+		\hline
+		\textbf{Распределение по модулю скорости} &
+		$\begin{gathered}
+			\varDelta N = N \cdot 4 \pi \mathcal{V}^2 \left( \dfrac{m_0}{2 \pi k T} \right)^{\frac{3}{2}} \times \\
+			\times e^{- \frac{m_0 \mathcal{V}^2}{2 k T}} \varDelta \mathcal{V}
+		\end{gathered}$ &
+		$\mathcal{V}$~--- м/с\\
+		\hline
+		\textbf{Наиболее вероятная скорость} &
+		$\mathcal{V}_{\text{вер}} = \sqrt{\dfrac{2 k T}{m_0}}$ &
+		$\mathcal{V}_{\text{вер}}$~--- м/с\\
+		\hline
+		\textbf{Уравнение Ван-дер-Ваальса} &
+		$\left( p + \dfrac{\nu^2 a}{V^2} \right) (V - \nu b) = \nu R T$ &
+		$a$~--- Па$\cdot$м$^6$/моль$^2$; $b$~--- м$^3$/моль\\
+		\hline
+		\textbf{Абсолютная влажность} &
+		$\rho_{\text{абс}} = \dfrac{m_{H_2O}}{V}$ &
+		плотность водяного пара, кг/м$^3$\\
+		\hline
+		\textbf{Относительная влажность} &
+		$\varphi = \dfrac{\rho_{\text{абс}}}{\rho_{\text{нп}}(t)} \cdot 100\% = \dfrac{p_{H_2O}}{p_{\text{нп}}(t)} \cdot 100\%$ &
+		$\rho_{\text{нп}}$, $p_{\text{нп}}$~--- плотность и давление насыщенного пара при той же температуре\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Термодинамика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Внутренняя энергия газа} &
+		$U = \dfrac{i}{2} \nu R T$ &
+		$U$~--- Дж; $i$~--- число степеней свободы\\
+		\hline
+		\textbf{Работа газа} &
+		$A = p \varDelta V$ &
+		$A$~--- Дж; $\varDelta V$~--- м$^3$\\
+		\hline
+		\textbf{Первое начало термодинамики} &
+		$Q = A_{\text{газа}} + \varDelta U$ &
+		$Q$~--- полученная теплота, Дж\\
+		\hline
+		\textbf{Удельная теплоёмкость} &
+		$c = \dfrac{Q}{m \varDelta T}$ &
+		$c$~--- Дж/(кг$\cdot$К)\\
+		\hline
+		\textbf{Теплоёмкость при постоянном объёме} &
+		$c_V = \dfrac{i}{2} \cdot \dfrac{R}{M}, \quad C_V = c_V M = \dfrac{i}{2} R$ &
+		$C_V$~--- молярная теплоёмкость, Дж/(моль$\cdot$К);\newline
+		$M$~--- молярная масса, кг/моль\\
+		\hline
+		\textbf{Теплоёмкость при постоянном давлении} &
+		$c_p = \left( \dfrac{i}{2} + 1 \right) \dfrac{R}{M}, \quad C_p = C_V + R$ &
+		$C_p = C_V + R$~--- соотношение Майера\\
+		\hline
+		\textbf{Теплоёмкость в изотермическом и адиабатном процессах} &
+		$c_T \rightarrow \infty, \quad c_{\text{ад}} = 0$ &
+		\\
+		\hline
+		\textbf{Показатель адиабаты (коэффициент Пуассона)} &
+		$\gamma = \dfrac{C_p}{C_V} = \dfrac{i + 2}{i}$ &
+		безразмерный\\
+		\hline
+		\textbf{Уравнение адиабаты} &
+		$\begin{gathered}
+			p V^\gamma = \text{const}, \\
+			T V^{\gamma - 1} = \text{const}, \\
+			T p^{\frac{1 - \gamma}{\gamma}} = \text{const}
+		\end{gathered}$ &
+		\\
+		\hline
+		\textbf{КПД тепловой машины} &
+		$\eta = \dfrac{A}{Q_{\text{н}}} = \dfrac{Q_{\text{н}} - Q_{\text{х}}}{Q_{\text{н}}} = 1 - \dfrac{Q_{\text{х}}}{Q_{\text{н}}}$ &
+		$Q_{\text{н}}$~--- теплота от нагревателя, Дж;\newline
+		$Q_{\text{х}}$~--- теплота холодильнику, Дж\\
+		\hline
+		\textbf{КПД цикла Карно} &
+		$\eta = \dfrac{T_1 - T_2}{T_1}$ &
+		$T_1$, $T_2$~--- температуры нагревателя и холодильника, К\\
+		\hline
+		\textbf{Холодильный коэффициент} &
+		$\xi = \dfrac{Q_{\text{х}}}{A} = \dfrac{T_2}{T_1 - T_2}$ &
+		безразмерный (второе равенство~--- для цикла Карно)\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Поверхностное натяжение и тепловое расширение}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Коэффициент поверхностного натяжения} &
+		$\sigma = \dfrac{W_{\text{пов}}}{S}$ &
+		$\sigma$~--- Дж/м$^2$ $=$ Н/м\\
+		\hline
+		\textbf{Сила поверхностного натяжения} &
+		$F = \sigma P$ &
+		$P$~--- длина границы поверхности, м\\
+		\hline
+		\textbf{Формула Жюрена} &
+		$h = \dfrac{2 \sigma}{\rho g r}$ &
+		$h$~--- высота подъёма в капилляре, м;\newline
+		$r$~--- радиус капилляра, м\\
+		\hline
+		\textbf{Давление Лапласа} &
+		$p = \dfrac{2 \sigma}{r}$ &
+		избыточное давление под искривлённой поверхностью, Па\\
+		\hline
+		\textbf{Линейное тепловое расширение} &
+		$l = l_0 (1 + \alpha \varDelta t)$ &
+		$\alpha$~--- \textdegree C$^{-1}$\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Электростатика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Закон Кулона} &
+		$F = \dfrac{k |q_1| |q_2|}{\varepsilon r^2}$ &
+		$k = 9 \cdot 10^9$ Н$\cdot$м$^2$/Кл$^2$; $q$~--- Кл;\newline
+		$\varepsilon$~--- диэлектрическая проницаемость (в вакууме $1$)\\
+		\hline
+		\textbf{Напряжённость} &
+		$\vec{E} = \dfrac{\vec{F}}{q_0}$; точечный заряд: $E = \dfrac{k Q}{\varepsilon r^2}$ &
+		$E$~--- В/м $=$ Н/Кл\\
+		\hline
+		\textbf{Поток напряжённости} &
+		$\varDelta \Phi_E = E \varDelta S \cos\theta$ &
+		$\Phi_E$~--- В$\cdot$м;\newline
+		$\theta$~--- угол между $\vec{E}$ и $\vec{n}$\\
+		\hline
+		\textbf{Телесный угол} &
+		$\Omega = \dfrac{S}{R^2}$ &
+		$\Omega$~--- ср (стерадиан)\\
+		\hline
+		\textbf{Поверхностная плотность заряда} &
+		$\sigma = \dfrac{q}{S}$ &
+		$\sigma$~--- Кл/м$^2$\\
+		\hline
+		\textbf{Поле бесконечной заряженной плоскости} &
+		$E = 2 \pi k \sigma = \dfrac{\sigma}{2 \varepsilon_0}$ &
+		$E$~--- В/м\\
+		\hline
+		\textbf{Работа поля} &
+		$A = q E l \cos\alpha$ &
+		$A$~--- Дж; $l$~--- перемещение, м\\
+		\hline
+		\textbf{Потенциал} &
+		$\varphi = \dfrac{W}{q}, \quad W = q \varphi$ &
+		$\varphi$~--- В; $W$~--- потенциальная энергия заряда, Дж\\
+		\hline
+		\textbf{Связь напряжённости и напряжения} &
+		$U = \varphi_1 - \varphi_2 = E l$ &
+		для однородного поля; $U$~--- В; $l$~--- м\\
+		\hline
+		\textbf{Потенциал точечного заряда} &
+		$\varphi = \dfrac{k Q}{r}$ &
+		$\varphi$~--- В; $r$~--- м\\
+		\hline
+		\textbf{Энергия взаимодействия зарядов} &
+		$W = \dfrac{k Q q}{r}$ &
+		$W$~--- Дж\\
+		\hline
+		\textbf{Ёмкость конденсатора} &
+		$c = \dfrac{q}{U} = \dfrac{\varepsilon \varepsilon_0 S}{d}$ &
+		$c$~--- Ф $=$ Кл/В; $d$~--- расстояние между пластинами, м;\newline
+		$\varepsilon_0 = \dfrac{1}{4 \pi k} = 8.85 \cdot 10^{-12}$ Ф/м\\
+		\hline
+		\textbf{Энергия конденсатора} &
+		$W = \dfrac{c U^2}{2}$ &
+		$W$~--- Дж\\
+		\hline
+		\textbf{Последовательное соединение конденсаторов} &
+		$\begin{gathered}
+			\dfrac{1}{c_{\text{об}}} = \dfrac{1}{c_1} + \dfrac{1}{c_2} + \dots, \\
+			q_{\text{об}} = q_1 = q_2 = \dots, \quad U_{\text{об}} = U_1 + U_2 + \dots
+		\end{gathered}$ &
+		$c$~--- Ф; $q$~--- Кл; $U$~--- В\\
+		\hline
+		\textbf{Параллельное соединение конденсаторов} &
+		$\begin{gathered}
+			c_{\text{об}} = c_1 + c_2 + \dots, \\
+			q_{\text{об}} = q_1 + q_2 + \dots, \quad U_{\text{об}} = U_1 = U_2 = \dots
+		\end{gathered}$ &
+		$c$~--- Ф; $q$~--- Кл; $U$~--- В\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Электрический ток в средах}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Проводимость} &
+		$G = \dfrac{I}{U}$ &
+		$G$~--- См $= \text{Ом}^{-1}$\\
+		\hline
+		\textbf{Электрохимический эквивалент} &
+		$k = \dfrac{M}{N_A e z}$ &
+		$k$~--- кг/Кл; $M$~--- кг/моль;\newline
+		$e$~--- заряд электрона, Кл; $z$~--- валентность\\
+		\hline
+		\textbf{Закон электролиза Фарадея} &
+		$m = k I \varDelta t$ &
+		$m$~--- масса выделившегося вещества, кг\\
+	\end{xltabular}
+
+	\newpage
+	\section{11 класс.}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Механические колебания}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Гармонические колебания} &
+		$\begin{gathered}
+			x(t) = A \sin (\omega t + \varphi_0), \\
+			v_x(t) = x'(t), \quad a_x(t) = v_x'(t) = -\omega^2 x(t)
+		\end{gathered}$ &
+		$x$~--- смещение от положения равновесия, м;\newline
+		$A$~--- амплитуда, м;\newline
+		$\varphi_0$~--- начальная фаза, рад;\newline
+		$v_x$~--- скорость, м/с; $a_x$~--- ускорение, м/с$^2$\\
+		\hline
+		\textbf{Циклическая частота} &
+		$\omega = \dfrac{2\pi}{T} = 2\pi\nu$ &
+		$\omega$~--- циклическая частота, рад/с;\newline
+		$T$~--- период, с; $\nu$~--- частота, Гц\\
+		\hline
+		\textbf{Динамика гармонических колебаний} &
+		$m a_x = -kx, \quad k = m\omega^2$ &
+		$m$~--- масса, кг;\newline
+		$k$~--- жёсткость, Н/м\\
+		\hline
+		\textbf{Амплитуды скорости и ускорения} &
+		$v_{\max} = \omega A, \quad a_{\max} = \omega^2 A$ &
+		$v_{\max}$~--- м/с; $a_{\max}$~--- м/с$^2$\\
+		\hline
+		\textbf{Энергия колебаний} &
+		$\dfrac{mv^2}{2} + \dfrac{kx^2}{2} = \dfrac{mv_{\max}^2}{2} = \dfrac{kA^2}{2} = \text{const}$ &
+		энергия~--- Дж\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Электромагнитные колебания}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Свободные колебания в идеальном контуре} &
+		$q(t) = q_{\max} \sin (\omega t + \varphi_0), \quad I(t) = q'(t)$ &
+		$q$~--- заряд конденсатора, Кл;\newline
+		$I$~--- сила тока, А\\
+		\hline
+		\textbf{Формула Томсона} &
+		$T = 2\pi\sqrt{LC}, \quad \omega = \dfrac{2\pi}{T} = \dfrac{1}{\sqrt{LC}}$ &
+		$L$~--- индуктивность, Гн;\newline
+		$C$~--- ёмкость, Ф;\newline
+		$T$~--- с; $\omega$~--- рад/с\\
+		\hline
+		\textbf{Связь амплитуд заряда и тока} &
+		$q_{\max} = \dfrac{I_{\max}}{\omega}$ &
+		$q_{\max}$~--- Кл; $I_{\max}$~--- А\\
+		\hline
+		\textbf{Закон сохранения энергии в контуре} &
+		$\begin{gathered}
+			\dfrac{CU^2}{2} + \dfrac{LI^2}{2} = \dfrac{q^2}{2C} + \dfrac{LI^2}{2} = \\
+			= \dfrac{CU_{\max}^2}{2} = \dfrac{q_{\max}^2}{2C} = \dfrac{LI_{\max}^2}{2} = \text{const}
+		\end{gathered}$ &
+		$U$~--- напряжение на конденсаторе, В;\newline
+		энергия~--- Дж\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Электромагнитные волны}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Длина электромагнитной волны в вакууме} &
+		$\lambda = cT = \dfrac{c}{\nu}$ &
+		$\lambda$~--- длина волны, м;\newline
+		$c = 3 \cdot 10^8$ м/с~--- скорость света в вакууме\\
+		\hline
+		\textbf{Ориентация векторов в волне} &
+		$\vec{E} \perp \vec{B} \perp \vec{c}$ &
+		$\vec{E}$~--- напряжённость, В/м;\newline
+		$\vec{B}$~--- индукция, Тл\\
+	\end{xltabular}
+
+	\Needspace*{10\baselineskip}
+	\subsection{Оптика}
+	\begin{xltabular}{\textwidth}{|N|F|U|}
+		\hline
+		\textbf{Название} & \textbf{Формула} & \textbf{Обозначения и единицы}\\
+		\hline
+		\endhead
+		\hline
+		\endlastfoot
+		\textbf{Абсолютный показатель преломления} &
+		$n = \dfrac{c}{v}$ &
+		$v$~--- скорость света в среде, м/с;\newline
+		$n$~--- безразмерный\\
+		\hline
+		\textbf{Относительный показатель преломления} &
+		$n_{21} = \dfrac{n_2}{n_1} = \dfrac{v_1}{v_2}$ &
+		показатель второй среды относительно первой, безразмерный\\
+		\hline
+		\textbf{Переход света через границу двух сред} &
+		$\nu_1 = \nu_2, \quad n_1\lambda_1 = n_2\lambda_2$ &
+		частота не меняется, меняется длина волны;\newline
+		$\nu$~--- Гц; $\lambda$~--- м\\
+		\hline
+		\textbf{Полное внутреннее отражение} &
+		$\sin\alpha_{\text{пр}} = \dfrac{n_2}{n_1}$ &
+		$\alpha_{\text{пр}}$~--- предельный угол; свет идёт из среды 1 в среду 2, $n_1 > n_2$\\
+		\hline
+		\textbf{Линейное увеличение (линза, зеркало)} &
+		$\Gamma = \dfrac{H}{h} = \dfrac{|f|}{d}$ &
+		$h$~--- высота предмета, м;\newline
+		$H$~--- высота изображения, м;\newline
+		$\Gamma$~--- безразмерное\\
+		\hline
+		\textbf{Интерференция от двух синфазных источников} &
+		$\begin{gathered}
+			\text{максимум: } \varDelta = 2m \cdot \dfrac{\lambda}{2}, \\
+			\text{минимум: } \varDelta = (2m + 1) \cdot \dfrac{\lambda}{2}, \\
+			m = 0, \pm 1, \pm 2, \dots
+		\end{gathered}$ &
+		$\varDelta$~--- разность хода волн, м;\newline
+		$\lambda$~--- длина волны, м\\
+		\hline
+		\textbf{Дифракционная решётка} &
+		$\begin{gathered}
+			d \sin\varphi_m = m\lambda, \\
+			m = 0, \pm 1, \pm 2, \dots
+		\end{gathered}$ &
+		$d$~--- период решётки, м;\newline
+		$\varphi_m$~--- угол на $m$-й главный максимум (свет падает перпендикулярно решётке)\\
+	\end{xltabular}
+	
 \end{document}
