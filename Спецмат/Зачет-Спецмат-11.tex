@@ -1,0 +1,1254 @@
+\documentclass[12pt]{article}
+
+\input{../header.tex}
+
+\begin{document}
+	\tableofcontents
+	\setcounter{tocdepth}{3}
+	\newpage
+
+	\section{Поля и расширения полей}
+
+	\begin{definition}[Поле]\label{def:field}
+		Множество $K$ с двумя операциями $+$ и $\cdot$ называется \emph{полем}, если выполнены следующие аксиомы:
+		\begin{enumerate}
+			\item \label{ax:add-assoc} ассоциативность сложения: $(a+b)+c = a+(b+c)$;
+			\item \label{ax:zero} существует нейтральный элемент $0$: $a + 0 = a$;
+			\item \label{ax:add-inv} для любого $a$ существует противоположный $-a$: $a + (-a) = 0$;
+			\item \label{ax:add-comm} коммутативность сложения: $a + b = b + a$;
+			\smallskip
+			\item[] \quad (\ref{ax:add-assoc}--\ref{ax:add-comm}: $K$ является абелевой группой по сложению)
+			\smallskip
+			\item \label{ax:distrib} дистрибутивность: $a(b+c) = ab + ac$;
+			\smallskip
+			\item \label{ax:mul-assoc} ассоциативность умножения: $(ab)c = a(bc)$;
+			\item \label{ax:one} существует единица $1 \ne 0$: $a \cdot 1 = a$;
+			\item \label{ax:mul-inv} для любого $a \ne 0$ существует обратный $a^{-1}$: $a \cdot a^{-1} = 1$;
+			\item \label{ax:mul-comm} коммутативность умножения: $ab = ba$;
+			\smallskip
+			\item[] \quad (\ref{ax:mul-assoc}--\ref{ax:mul-comm}: $K \setminus \{0\}$ является абелевой группой по умножению)
+		\end{enumerate}
+	\end{definition}
+
+	\begin{example}
+		\[
+		\mathbb{Q}, \quad \mathbb{R}, \quad \mathbb{C}, \quad \mathbb{F}_p = \mathbb{Z}/p\mathbb{Z} \ (p \text{~--- простое}), \quad \mathbb{Q}(\sqrt{2}) = \{a + b\sqrt2 \mid a, b \in \mathbb{Q}\},
+		\]
+		\[
+		K(t) = \left\{ \frac{u(t)}{v(t)} \ \Big| \ u, v \in K[t],\ v \ne 0 \right\}
+		\]
+		(последнее~--- поле рациональных функций от переменной $t$ над полем $K$).
+	\end{example}
+
+	\begin{note}
+		В поле нет делителей нуля: если $ab = 0$ и $a \ne 0$, то $b = a^{-1}ab = a^{-1} \cdot 0 = 0$. Поэтому у ненулевого многочлена степени $n$ над полем не более $n$ корней (теорема Безу).
+	\end{note}
+
+	\begin{definition}[Подполе, расширение поля]\label{def:extension}
+		Пусть $K \subset L$~--- поля (определение~\ref{def:field}), причём операции на $L$, ограниченные на $K$, совпадают с операциями на $K$ (то есть $K$ замкнуто относительно $+, -, \cdot$, взятия обратного к ненулевому элементу и содержит $0, 1$).
+
+		Тогда $K$ называется \emph{подполем} $L$, а $L$ называется \emph{расширением} поля $K$. Обозначение: $L/K$. Если $K \subset F \subset L$~--- поля, то $F$ называется \emph{промежуточным полем} расширения $L/K$, а цепочка $K \subset F \subset L$~--- \emph{башней} полей.
+	\end{definition}
+
+	\begin{statement}\label{stat:intersection}
+		Пересечение любого семейства подполей поля $L$~--- снова подполе $L$.
+	\end{statement}
+	\begin{proof}
+		Каждое подполе содержит $0, 1$ и замкнуто относительно всех операций; значит, этими же свойствами обладает и пересечение.
+	\end{proof}
+
+	\begin{definition}[Поле, порождённое множеством]\label{def:generated-field}
+		Пусть $L/K$~--- расширение, $S \subset L$. Через $K(S)$ обозначается наименьшее по включению подполе $L$, содержащее $K$ и $S$ (пересечение всех таких подполей, утверждение~\ref{stat:intersection}). Если $S = \{\alpha_1, \ldots, \alpha_n\}$, пишут $K(\alpha_1, \ldots, \alpha_n)$.
+
+		Через $K[\alpha]$ обозначается множество всех значений $g(\alpha)$, $g \in K[x]$,~--- образ гомоморфизма колец $K[x] \to L$, $g \mapsto g(\alpha)$. Это наименьшее \emph{кольцо}, содержащее $K$ и $\alpha$; очевидно, $K[\alpha] \subset K(\alpha)$.
+	\end{definition}
+
+	\begin{note}
+		$K(\alpha)(\beta) = K(\alpha, \beta)$: оба поля~--- наименьшие поля, содержащие $K$, $\alpha$ и $\beta$. Аналогично $K(\alpha_1, \ldots, \alpha_n) = K(\alpha_1)(\alpha_2)\ldots(\alpha_n)$, то есть такое поле получается последовательным присоединением элементов.
+	\end{note}
+
+	\section{Степень расширения. Степень башни и композита полей}
+
+	\begin{theorem}\label{thm:vector-space}
+		Если $L/K$~--- расширение полей, то $L$ является линейным (векторным) пространством над $K$: элементы $L$ складываются как в поле, а умножение на скаляры $\lambda \in K$~--- это обычное умножение в $L$.
+	\end{theorem}
+	\begin{proof}
+		Проверим аксиомы векторного пространства:
+		\begin{itemize}
+			\item $(L, +)$~--- абелева группа (аксиомы~\ref{ax:add-assoc}--\ref{ax:add-comm} поля $L$);
+			\item $\lambda(v+w) = \lambda v + \lambda w$ и $(\lambda+\mu)v = \lambda v + \mu v$~--- дистрибутивность в $L$;
+			\item $(\lambda\mu)v = \lambda(\mu v)$~--- ассоциативность умножения в $L$;
+			\item $1 \cdot v = v$~--- аксиома~\ref{ax:one}.
+		\end{itemize}
+		Все нужные тождества~--- частные случаи аксиом поля $L$, применённые к $\lambda, \mu \in K \subset L$.
+	\end{proof}
+
+	\begin{definition}[Конечное расширение, степень расширения]\label{def:degree}
+		Пусть $L/K$~--- расширение полей. Если $\dim_K L < \infty$, то расширение $L/K$ называется \emph{конечным}, а число
+		\[
+		[L:K] := \dim_K L
+		\]
+		называется \emph{степенью расширения}. Иначе пишут $[L:K] = \infty$.
+	\end{definition}
+
+	\begin{example}
+		\begin{itemize}
+			\item $[\mathbb{C}:\mathbb{R}] = 2$ (базис $1, i$), $[\mathbb{Q}(\sqrt2):\mathbb{Q}] = 2$ (базис $1, \sqrt2$; $\sqrt2 \notin \mathbb{Q}$).
+			\item $[L:K] = 1 \Leftrightarrow L = K$ (базис из одного элемента $1$).
+			\item $[\mathbb{R}:\mathbb{Q}] = \infty$: конечномерное пространство над $\mathbb{Q}$ счётно (оно в биекции с $\mathbb{Q}^n$), а $\mathbb{R}$ несчётно.
+		\end{itemize}
+	\end{example}
+
+	\begin{theorem}[мультипликативность степени, степень башни]\label{thm:tower}
+		Пусть $K \subset L \subset M$~--- башня полей, $L/K$ и $M/L$ конечны. Тогда $M/K$ конечно и
+		\[
+		[M:K] = [M:L] \cdot [L:K].
+		\]
+	\end{theorem}
+	\begin{proof}
+		Пусть $e_1, \ldots, e_m$~--- базис $L$ над $K$, а $f_1, \ldots, f_n$~--- базис $M$ над $L$. Докажем, что $mn$ элементов $\{e_i f_j\}$ образуют базис $M$ над $K$.
+
+		\emph{Порождающая система.} Пусть $x \in M$. Так как $f_j$~--- базис над $L$, $x = \sum_j \lambda_j f_j$, $\lambda_j \in L$. Так как $e_i$~--- базис $L$ над $K$, $\lambda_j = \sum_i c_{ij} e_i$, $c_{ij} \in K$. Подставляя,
+		\[
+		x = \sum_j \Big(\sum_i c_{ij} e_i\Big) f_j = \sum_{i,j} c_{ij} \, e_i f_j.
+		\]
+
+		\emph{Линейная независимость.} Пусть $\sum_{i,j} c_{ij} e_i f_j = 0$, $c_{ij} \in K$. Перегруппируем: $\sum_j \Big(\sum_i c_{ij} e_i\Big) f_j = 0$. Коэффициенты $\sum_i c_{ij} e_i$ лежат в $L$, а $f_j$ линейно независимы над $L$, поэтому $\sum_i c_{ij} e_i = 0$ для каждого $j$. Но $e_i$ линейно независимы над $K$, значит, $c_{ij} = 0$ для всех $i, j$.
+
+		Итак, $\{e_i f_j\}$~--- базис $M$ над $K$ из $mn$ элементов, откуда $[M:K] = mn = [M:L]\cdot[L:K]$.
+	\end{proof}
+
+	\begin{corollary}\label{cor:tower-divides}
+		\begin{enumerate}
+			\item Для башни $K = K_0 \subset K_1 \subset \ldots \subset K_m$ конечных расширений $[K_m : K] = [K_m:K_{m-1}] \cdots [K_1:K_0]$.
+			\item Если $K \subset F \subset L$ и $L/K$ конечно, то $[F:K] \mid [L:K]$ и $[L:F] \mid [L:K]$. В частности, если $[L:K]$~--- простое число, то промежуточных полей, кроме $K$ и $L$, нет.
+		\end{enumerate}
+	\end{corollary}
+	\begin{proof}
+		\emph{1.} Индукция по $m$ с применением теоремы~\ref{thm:tower}.
+
+		\emph{2.} $F$~--- подпространство конечномерного $K$-пространства $L$, поэтому $[F:K] < \infty$; любой базис $L$ над $K$ порождает $L$ и над $F$, поэтому $[L:F] < \infty$. Остаётся применить теорему~\ref{thm:tower}: $[L:K] = [L:F]\cdot[F:K]$.
+	\end{proof}
+
+	\begin{lemma}\label{lem:linear-bijection}
+		Пусть $f: V_1 \to V_2$~--- линейное отображение конечномерных пространств, $\dim V_1 = \dim V_2$. Тогда $f$~--- инъекция $\Leftrightarrow$ $f$~--- биекция.
+	\end{lemma}
+	\begin{proof}
+		Если $f$ инъективно, то $f$ переводит базис $V_1$ в линейно независимый набор, поэтому $\dim \operatorname{Im} f = \dim V_1 = \dim V_2$. Подпространство полной размерности совпадает со всем пространством, то есть $\operatorname{Im} f = V_2$, и $f$~--- биекция. Обратное очевидно.
+	\end{proof}
+
+	\begin{definition}[Композит полей]\label{def:compositum}
+		Пусть $L_1, L_2$~--- подполя поля $M$. Их \emph{композитом} $L_1L_2$ называется наименьшее подполе $M$, содержащее $L_1$ и $L_2$ (то есть $L_1(L_2) = L_2(L_1)$ в обозначениях определения~\ref{def:generated-field}).
+	\end{definition}
+
+	\begin{theorem}[степень композита]\label{thm:compositum}
+		Пусть $K \subset L_1, L_2 \subset M$, расширения $L_1/K$, $L_2/K$ конечны. Тогда
+		\begin{enumerate}
+			\item $[L_1L_2 : L_1] \leqslant [L_2 : K]$;
+			\item $[L_1L_2 : K] \leqslant [L_1:K] \cdot [L_2:K]$;
+			\item $[L_1:K] \mid [L_1L_2:K]$ и $[L_2:K] \mid [L_1L_2:K]$; в частности, если $[L_1:K]$ и $[L_2:K]$ взаимно просты, то $[L_1L_2:K] = [L_1:K]\cdot[L_2:K]$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		\emph{1.} Пусть $f_1, \ldots, f_m$~--- базис $L_2$ над $K$. Рассмотрим
+		\[
+		V := \{ \lambda_1 f_1 + \ldots + \lambda_m f_m \mid \lambda_j \in L_1 \}
+		\]
+		--- линейную оболочку $f_1, \ldots, f_m$ над $L_1$. Тогда $V \supset L_2$ (коэффициенты из $K \subset L_1$) и $V \supset L_1$ (так как $1 \in L_2$, $1 = \sum k_j f_j$, и $\lambda = \sum (\lambda k_j) f_j$). Множество $V$ замкнуто относительно сложения и умножения: $f_j f_k \in L_2$ выражается через $f_1, \ldots, f_m$ с коэффициентами из $K$, поэтому
+		\[
+		\Big(\sum_j \lambda_j f_j\Big)\Big(\sum_k \mu_k f_k\Big) = \sum_{j,k} \lambda_j\mu_k\, f_jf_k \in V.
+		\]
+		Значит, $V$~--- кольцо, и одновременно $L_1$-пространство размерности $d \leqslant m$. Покажем, что $V$~--- поле. Пусть $v \in V$, $v \ne 0$. Отображение $V \to V$, $w \mapsto vw$, $L_1$-линейно и инъективно (в поле $M$ нет делителей нуля), поэтому по лемме~\ref{lem:linear-bijection} оно сюръективно, и найдётся $w \in V$ с $vw = 1$.
+
+		Итак, $V$~--- поле, содержащее $L_1$ и $L_2$, и $V \subset L_1L_2$ (поле $L_1L_2$ содержит $L_1$ и все $f_j$). По минимальности композита $V = L_1L_2$, откуда $[L_1L_2:L_1] = d \leqslant m = [L_2:K]$.
+
+		\emph{2.} По теореме~\ref{thm:tower} и пункту~1: $[L_1L_2:K] = [L_1L_2:L_1]\cdot[L_1:K] \leqslant [L_2:K]\cdot[L_1:K]$.
+
+		\emph{3.} Делимость~--- следствие~\ref{cor:tower-divides} для башен $K \subset L_i \subset L_1L_2$. Если $[L_1:K]$ и $[L_2:K]$ взаимно просты и оба делят $[L_1L_2:K]$, то их произведение делит $[L_1L_2:K]$, а по пункту~2 оно не меньше $[L_1L_2:K]$. Значит, равенство.
+	\end{proof}
+
+	\begin{example}
+		$[\mathbb{Q}(\sqrt2, \sqrt[3]{2}):\mathbb{Q}] = 6$: это композит полей $\mathbb{Q}(\sqrt2)$ и $\mathbb{Q}(\sqrt[3]2)$ степеней $2$ и $3$ (пример~\ref{ex:cbrt2} ниже), а $\gcd(2, 3) = 1$.
+	\end{example}
+
+	\section{Алгебраические элементы. Минимальный многочлен}
+
+	\begin{definition}[Алгебраический и трансцендентный элемент]\label{def:algebraic}
+		Пусть $L/K$~--- расширение, $\alpha \in L$. Элемент $\alpha$ называется \emph{алгебраическим над $K$}, если существует ненулевой многочлен $f \in K[x]$ такой, что $f(\alpha) = 0$. Иначе $\alpha$ называется \emph{трансцендентным над $K$}.
+	\end{definition}
+
+	\begin{example}
+		$\sqrt2$, $i$, $\sqrt[3]{2}$, $\cos\dfrac{2\pi}{n} + i\sin\dfrac{2\pi}{n}$ алгебраичны над $\mathbb{Q}$; любой $\alpha \in K$ алгебраичен над $K$ (корень $x - \alpha$). Числа $\pi$ и $e$ трансцендентны над $\mathbb{Q}$ (без доказательства); переменная $t$ трансцендентна над $K$ в поле $K(t)$.
+	\end{example}
+
+	\begin{definition}[Минимальный многочлен]\label{def:min-poly}
+		Пусть $\alpha$ алгебраичен над $K$. \emph{Минимальным многочленом} $\alpha$ над $K$ называется нормированный (со старшим коэффициентом $1$) многочлен $f \in K[x]$ наименьшей степени, для которого $f(\alpha) = 0$. Его степень называется \emph{степенью элемента $\alpha$} над $K$.
+	\end{definition}
+
+	\begin{theorem}[свойства минимального многочлена]\label{thm:min-poly}
+		Пусть $\alpha$ алгебраичен над $K$, $f$~--- его минимальный многочлен. Тогда
+		\begin{enumerate}
+			\item если $g \in K[x]$ и $g(\alpha) = 0$, то $f \mid g$;
+			\item $f$ определён однозначно и неприводим над $K$;
+			\item если $h \in K[x]$ неприводим и $h(\alpha) = 0$, то $h = cf$ для некоторого $c \in K$, $c \ne 0$. В частности, нормированный неприводимый многочлен с корнем $\alpha$~--- это и есть минимальный многочлен $\alpha$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		\emph{1.} Поделим с остатком: $g = qf + r$, где $r = 0$ или $\deg r < \deg f$. Подставляя $\alpha$, получаем $r(\alpha) = 0$. По минимальности степени $f$ остаток $r = 0$.
+
+		\emph{2.} Если $f_1$~--- ещё один минимальный многочлен, то $f \mid f_1$ по п.~1; степени равны и оба нормированы, значит, $f_1 = f$. Если $f = uv$ с $\deg u, \deg v < \deg f$, то $u(\alpha)v(\alpha) = 0$, то есть $u(\alpha) = 0$ или $v(\alpha) = 0$ (в поле нет делителей нуля),~--- противоречие с минимальностью $\deg f$.
+
+		\emph{3.} По п.~1 $f \mid h$. Так как $h$ неприводим, а $\deg f \geqslant 1$, получаем $h = cf$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:basis}
+		Пусть $\alpha$ алгебраичен над $K$ степени $n$. Тогда $1, \alpha, \ldots, \alpha^{n-1}$~--- базис $K[\alpha]$ над $K$.
+	\end{theorem}
+	\begin{proof}
+		\emph{Линейная независимость.} Если $c_0 + c_1\alpha + \ldots + c_{n-1}\alpha^{n-1} = 0$ и не все $c_i$ нулевые, то $c_0 + c_1x + \ldots + c_{n-1}x^{n-1}$~--- ненулевой многочлен степени $< n$ с корнем $\alpha$,~--- противоречие с минимальностью.
+
+		\emph{Порождающая система.} Пусть $\beta = g(\alpha) \in K[\alpha]$. Поделим $g$ с остатком на минимальный многочлен $f$: $g = qf + r$, $\deg r < n$ или $r = 0$. Тогда $\beta = q(\alpha)f(\alpha) + r(\alpha) = r(\alpha)$~--- $K$-линейная комбинация $1, \alpha, \ldots, \alpha^{n-1}$.
+	\end{proof}
+
+	\begin{theorem}[степень расширения и степень минимального многочлена]\label{thm:Kalpha}
+		Пусть $\alpha$ алгебраичен над $K$, $f$~--- его минимальный многочлен, $\deg f = n$. Тогда $K(\alpha) = K[\alpha] \cong K[x]/(f)$ и
+		\[
+		[K(\alpha):K] = \deg f = n,
+		\]
+		то есть степень расширения $K(\alpha)/K$ равна степени минимального многочлена $\alpha$; базис~--- $1, \alpha, \ldots, \alpha^{n-1}$.
+	\end{theorem}
+	\begin{proof}
+		Гомоморфизм колец $\varphi: K[x] \to K[\alpha]$, $\varphi(g) = g(\alpha)$, сюръективен, а его ядро~--- многочлены с корнем $\alpha$, то есть (теорема~\ref{thm:min-poly}, п.~1) идеал $(f)$. По теореме о гомоморфизме $K[\alpha] \cong K[x]/(f)$.
+
+		Покажем, что $K[\alpha]$~--- поле. Пусть $\beta = g(\alpha) \ne 0$. Тогда $f \nmid g$, а так как $f$ неприводим (теорема~\ref{thm:min-poly}), $\gcd(f, g) = 1$. По тождеству Безу (алгоритм Евклида) $uf + vg = 1$ для некоторых $u, v \in K[x]$; подставляя $\alpha$, получаем $v(\alpha)\,g(\alpha) = 1$, то есть $\beta^{-1} = v(\alpha) \in K[\alpha]$.
+
+		Итак, $K[\alpha]$~--- поле, содержащее $K$ и $\alpha$, и $K[\alpha] \subset K(\alpha)$; по минимальности $K(\alpha)$ получаем $K(\alpha) = K[\alpha]$. По теореме~\ref{thm:basis} $[K(\alpha):K] = n$.
+	\end{proof}
+
+	\begin{corollary}\label{cor:deg-divides}
+		Если $L/K$ конечно и $\alpha \in L$, то $\alpha$ алгебраичен над $K$ и его степень делит $[L:K]$.
+	\end{corollary}
+	\begin{proof}
+		Алгебраичность~--- теорема~\ref{thm:finite-algebraic} ниже. Далее $K \subset K(\alpha) \subset L$, и по следствию~\ref{cor:tower-divides} $[K(\alpha):K] \mid [L:K]$, а $[K(\alpha):K]$~--- степень $\alpha$ по теореме~\ref{thm:Kalpha}.
+	\end{proof}
+
+	\begin{example}\label{ex:cbrt2}
+		Многочлен $x^3 - 2$ неприводим над $\mathbb{Q}$: многочлен степени $3$, разложившись, имел бы линейный множитель, то есть рациональный корень, а $\sqrt[3]{2} \notin \mathbb{Q}$. Значит, это минимальный многочлен $\sqrt[3]2$, $[\mathbb{Q}(\sqrt[3]{2}):\mathbb{Q}] = 3$, базис~--- $1, \sqrt[3]2, \sqrt[3]4$.
+	\end{example}
+
+	\begin{note}
+		Если $\alpha$ трансцендентен над $K$, то гомоморфизм $K[x] \to K[\alpha]$ инъективен, $K[\alpha] \cong K[x]$~--- не поле, $K(\alpha) \cong K(t)$, а $1, \alpha, \alpha^2, \ldots$ линейно независимы, то есть $[K(\alpha):K] = \infty$.
+	\end{note}
+
+	\section{Алгебраические и конечные расширения}
+
+	\begin{definition}[Алгебраическое расширение]\label{def:algebraic-extension}
+		Расширение $L/K$ называется \emph{алгебраическим}, если каждый элемент $\alpha \in L$ алгебраичен над $K$.
+	\end{definition}
+
+	\begin{theorem}[конечное $\Rightarrow$ алгебраическое]\label{thm:finite-algebraic}
+		Если расширение $L/K$ конечно, то оно алгебраическое.
+	\end{theorem}
+	\begin{proof}
+		Пусть $[L:K] = d$ и $\beta \in L$. Тогда $1, \beta, \ldots, \beta^d$~--- это $d+1$ элементов $d$-мерного пространства, они линейно зависимы: $c_0 + c_1\beta + \ldots + c_d\beta^d = 0$, где не все $c_i \in K$ нулевые. Это ненулевой многочлен из $K[x]$ с корнем $\beta$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:fin-gen}
+		Пусть $\alpha_1, \ldots, \alpha_n$ алгебраичны над $K$ степеней $d_1, \ldots, d_n$. Тогда расширение $K(\alpha_1, \ldots, \alpha_n)/K$ конечно, а значит, и алгебраично, причём
+		\[
+		[K(\alpha_1, \ldots, \alpha_n) : K] \leqslant d_1 d_2 \cdots d_n.
+		\]
+	\end{theorem}
+	\begin{proof}
+		Положим $K_i := K(\alpha_1, \ldots, \alpha_i)$, $K_0 = K$; тогда $K_i = K_{i-1}(\alpha_i)$. Минимальный многочлен $f_i \in K[x]$ элемента $\alpha_i$ над $K$ лежит и в $K_{i-1}[x]$, поэтому $\alpha_i$ алгебраичен над $K_{i-1}$, а его минимальный многочлен над $K_{i-1}$ делит $f_i$ (теорема~\ref{thm:min-poly}, применённая над полем $K_{i-1}$). По теореме~\ref{thm:Kalpha} $[K_i:K_{i-1}] \leqslant \deg f_i = d_i$. По следствию~\ref{cor:tower-divides} $[K_n:K] = \prod [K_i:K_{i-1}] \leqslant \prod d_i$. Алгебраичность~--- теорема~\ref{thm:finite-algebraic}.
+	\end{proof}
+
+	\begin{corollary}
+		Расширение $L/K$ конечно $\Leftrightarrow$ оно алгебраическое и $L = K(\alpha_1, \ldots, \alpha_n)$ для некоторых $\alpha_i \in L$ (конечно порождено).
+	\end{corollary}
+	\begin{proof}
+		($\Rightarrow$) Алгебраичность~--- теорема~\ref{thm:finite-algebraic}; если $e_1, \ldots, e_n$~--- базис $L$ над $K$, то $L = K(e_1, \ldots, e_n)$: поле $K(e_1, \ldots, e_n) \subset L$ содержит все $K$-линейные комбинации $e_i$, то есть весь $L$. ($\Leftarrow$)~--- теорема~\ref{thm:fin-gen}.
+	\end{proof}
+
+	\begin{theorem}[транзитивность алгебраичности]\label{thm:alg-transitive}
+		Если $M/L$ и $L/K$~--- алгебраические расширения, то $M/K$ алгебраическое.
+	\end{theorem}
+	\begin{proof}
+		Пусть $\beta \in M$, $g = x^k + c_{k-1}x^{k-1} + \ldots + c_0$~--- его минимальный многочлен над $L$. Элементы $c_0, \ldots, c_{k-1} \in L$ алгебраичны над $K$, поэтому $F := K(c_0, \ldots, c_{k-1})$ конечно над $K$ (теорема~\ref{thm:fin-gen}). Так как $g \in F[x]$, элемент $\beta$ алгебраичен над $F$, и $[F(\beta):F] < \infty$. По теореме~\ref{thm:tower} $[F(\beta):K] < \infty$, и по теореме~\ref{thm:finite-algebraic} $\beta$ алгебраичен над $K$.
+	\end{proof}
+
+	\begin{note}
+		Алгебраическое расширение не обязано быть конечным. Пусть $\overline{\mathbb{Q}} \subset \mathbb{C}$~--- множество всех алгебраических над $\mathbb{Q}$ чисел; это поле (следствие~\ref{cor:alg-field} ниже), и $\overline{\mathbb{Q}}/\mathbb{Q}$ алгебраично по определению. Но $\sqrt[n]{2} \in \overline{\mathbb{Q}}$ имеет степень $n$ (многочлен $x^n - 2$ неприводим по критерию Эйзенштейна при $p = 2$), поэтому $[\overline{\mathbb{Q}}:\mathbb{Q}] \geqslant n$ для всех $n$ (следствие~\ref{cor:tower-divides}), то есть $[\overline{\mathbb{Q}}:\mathbb{Q}] = \infty$.
+	\end{note}
+
+	\section{Действия с алгебраическими элементами}
+
+	\begin{theorem}[алгебраичность суммы, произведения, частного]\label{thm:sum-product}
+		Пусть $\alpha, \beta$ алгебраичны над $K$ степеней $m$ и $n$. Тогда элементы
+		\[
+		\alpha + \beta, \qquad \alpha - \beta, \qquad \alpha\beta, \qquad \alpha/\beta \ (\beta \ne 0)
+		\]
+		алгебраичны над $K$, и степень каждого из них не больше $mn$.
+	\end{theorem}
+	\begin{proof}
+		Все четыре элемента лежат в поле $K(\alpha, \beta)$, а по теореме~\ref{thm:fin-gen} $[K(\alpha,\beta):K] \leqslant mn$. По следствию~\ref{cor:deg-divides} каждый элемент $K(\alpha, \beta)$ алгебраичен, и его степень делит $[K(\alpha,\beta):K]$, то есть не больше $mn$.
+	\end{proof}
+
+	\begin{corollary}\label{cor:alg-field}
+		Пусть $L/K$~--- расширение. Множество элементов $L$, алгебраических над $K$, является подполем $L$ (содержащим $K$). В частности, алгебраические над $\mathbb{Q}$ комплексные числа образуют поле $\overline{\mathbb{Q}}$.
+	\end{corollary}
+	\begin{proof}
+		$K$ содержится в этом множестве, а замкнутость относительно $+, -, \cdot, /$~--- теорема~\ref{thm:sum-product}.
+	\end{proof}
+
+	\begin{example}
+		$\theta = \sqrt2 + \sqrt3$. Имеем $\theta^2 = 5 + 2\sqrt6$, $(\theta^2 - 5)^2 = 24$, то есть $\theta$~--- корень $x^4 - 10x^2 + 1$. Этот многочлен минимальный: $\theta^{-1} = \sqrt3 - \sqrt2$, поэтому $\sqrt2 = \dfrac{\theta - \theta^{-1}}{2},\ \sqrt3 = \dfrac{\theta + \theta^{-1}}{2} \in \mathbb{Q}(\theta)$, то есть $\mathbb{Q}(\theta) = \mathbb{Q}(\sqrt2, \sqrt3)$. Далее $\sqrt3 \notin \mathbb{Q}(\sqrt2)$: из $3 = (a + b\sqrt2)^2 = a^2 + 2b^2 + 2ab\sqrt2$ следует $ab = 0$, и $3 = a^2$ или $3 = 2b^2$ с рациональными $a, b$~--- невозможно. Значит, $[\mathbb{Q}(\sqrt2,\sqrt3):\mathbb{Q}(\sqrt2)] = 2$ и $[\mathbb{Q}(\theta):\mathbb{Q}] = 2 \cdot 2 = 4 = \deg(x^4 - 10x^2 + 1)$.
+	\end{example}
+
+	\section{Существование корня и поле разложения}
+
+	\begin{theorem}[построение корня неприводимого многочлена]\label{thm:root-field}
+		Пусть $f \in K[x]$ неприводим, $\deg f = n$. Тогда $K[x]/(f)$~--- поле, содержащее $K$ (константы отождествляются со своими классами), $[K[x]/(f):K] = n$, а класс $\bar x$~--- корень $f$ в этом поле.
+	\end{theorem}
+	\begin{proof}
+		\emph{Поле.} Каждый класс $\bar g$ содержит остаток от деления $g$ на $f$. Если $\bar g \ne \bar 0$, то $f \nmid g$, и $\gcd(f, g) = 1$ по неприводимости $f$. По тождеству Безу $fh_1 + gh_2 = 1$, то есть $\bar h_2 = \bar g^{-1}$.
+
+		\emph{Степень.} Классы $1, \bar x, \ldots, \bar x^{n-1}$~--- базис: делением с остатком любой класс через них выражается, а многочлен степени $< n$ лежит в $(f)$, только если он нулевой.
+
+		\emph{Корень.} Если $f = a_n x^n + \ldots + a_0$, то $f(\bar x) = a_n\bar x^n + \ldots + a_0 = \overline{f(x)} = \bar 0$.
+	\end{proof}
+
+	\begin{theorem}[Кронекера]\label{thm:splitting-field}
+		Для любого многочлена $f \in K[x]$ степени $n \geqslant 1$ существует конечное расширение $L/K$, в котором $f$ раскладывается на линейные множители: $f = c(x - \alpha_1)\cdots(x - \alpha_n)$, $\alpha_i \in L$.
+	\end{theorem}
+	\begin{proof}
+		Индукция по $n$. Возьмём неприводимый множитель $p$ многочлена $f$ и по теореме~\ref{thm:root-field} построим $F_1 = K[x]/(p)$, $[F_1:K] = \deg p$, в котором у $p$, а значит, и у $f$ есть корень $\alpha_1$. Тогда $f = (x - \alpha_1)g$, $g \in F_1[x]$, $\deg g = n - 1$. По предположению индукции есть конечное расширение $L/F_1$, в котором $g$ раскладывается на линейные множители. Тогда в $L$ раскладывается и $f$, а $[L:K] = [L:F_1][F_1:K] < \infty$ (теорема~\ref{thm:tower}).
+	\end{proof}
+
+	\begin{definition}[Поле разложения]\label{def:splitting-field}
+		Пусть $f \in K[x]$ и $f = c(x - \alpha_1)\cdots(x - \alpha_n)$ в некотором расширении $E \supset K$. Поле $K(\alpha_1, \ldots, \alpha_n) \subset E$~--- наименьшее подполе $E$, содержащее $K$ и все корни $f$,~--- называется \emph{полем разложения} $f$ над $K$. По теореме~\ref{thm:fin-gen} оно конечно над $K$.
+	\end{definition}
+
+	\begin{lemma}[об изоморфизме простых расширений]\label{lem:iso-simple-ext}
+		Пусть $\sigma: K \to K'$~--- изоморфизм полей, $f = a_nx^n + \ldots + a_0 \in K[x]$ неприводим, $f^\sigma := \sigma(a_n)x^n + \ldots + \sigma(a_0) \in K'[x]$. Пусть $\alpha$~--- корень $f$ (в некотором расширении $K$), $\alpha'$~--- корень $f^\sigma$ (в некотором расширении $K'$). Тогда существует изоморфизм
+		\[
+		\sigma_1: K(\alpha) \to K'(\alpha'), \qquad \sigma_1|_K = \sigma, \qquad \sigma_1(\alpha) = \alpha'.
+		\]
+	\end{lemma}
+	\begin{proof}
+		Отображение $g \mapsto g^\sigma$~--- изоморфизм колец $K[x] \to K'[x]$ (биективно и сохраняет сумму и произведение многочленов). Поэтому $f^\sigma$ неприводим над $K'$, и, по теореме~\ref{thm:min-poly} (п.~3) и теореме~\ref{thm:Kalpha},
+		\[
+		K(\alpha) \cong K[x]/(f), \quad g(\alpha) \leftrightarrow \bar g, \qquad K'(\alpha') \cong K'[x]/(f^\sigma), \quad g(\alpha') \leftrightarrow \bar g.
+		\]
+		Гомоморфизм $K[x] \to K'[x]/(f^\sigma)$, $g \mapsto \overline{g^\sigma}$, сюръективен, а его ядро~--- те $g$, для которых $f^\sigma \mid g^\sigma$, то есть $f \mid g$. Значит, $K[x]/(f) \cong K'[x]/(f^\sigma)$. Композиция изоморфизмов переводит $g(\alpha) \mapsto \bar g \mapsto \overline{g^\sigma} \mapsto g^\sigma(\alpha')$; в частности, $c \mapsto \sigma(c)$ при $c \in K$ и $\alpha \mapsto \alpha'$.
+	\end{proof}
+
+	\begin{lemma}[о продолжении изоморфизма]\label{lem:extend-iso}
+		Пусть $\sigma: K \to K'$~--- изоморфизм полей, $f \in K[x]$, $L$~--- поле разложения $f$ над $K$, $L'$~--- поле разложения $f^\sigma$ над $K'$. Тогда $\sigma$ продолжается до изоморфизма $\tau: L \to L'$ ($\tau|_K = \sigma$).
+	\end{lemma}
+	\begin{proof}
+		Индукция по $[L:K]$.
+
+		\emph{База.} Если $[L:K] = 1$, то $f$ раскладывается на линейные множители над $K$; применяя $\sigma$ к этому разложению, получаем, что $f^\sigma$ раскладывается над $K'$, то есть $L' = K'$, и $\tau := \sigma$.
+
+		\emph{Шаг.} Пусть $[L:K] > 1$. Тогда у $f$ есть неприводимый над $K$ множитель $p$ степени $> 1$; пусть $\alpha \in L$~--- его корень. Многочлен $p^\sigma$ неприводим и делит $f^\sigma$, поэтому у него есть корень $\alpha' \in L'$. По лемме~\ref{lem:iso-simple-ext} есть изоморфизм $\sigma_1: K(\alpha) \to K'(\alpha')$, продолжающий $\sigma$. Поле $L$~--- поле разложения $f$ над $K(\alpha)$, а $L'$~--- поле разложения $f^\sigma = f^{\sigma_1}$ над $K'(\alpha')$, причём
+		\[
+		[L:K(\alpha)] = \frac{[L:K]}{[K(\alpha):K]} < [L:K].
+		\]
+		По предположению индукции $\sigma_1$ продолжается до изоморфизма $\tau: L \to L'$, и $\tau|_K = \sigma_1|_K = \sigma$.
+	\end{proof}
+
+	\begin{corollary}[единственность поля разложения]\label{cor:splitting-unique}
+		Любые два поля разложения многочлена $f \in K[x]$ над $K$ изоморфны, причём изоморфизм можно выбрать тождественным на $K$ (лемма~\ref{lem:extend-iso} при $\sigma = \operatorname{id}_K$).
+	\end{corollary}
+
+	\section{Характеристика поля}
+
+	\begin{definition}[Характеристика поля]\label{def:characteristic}
+		\emph{Характеристикой} поля $K$ называется
+		\[
+		\operatorname{char} K := \min \Bigl\{ m \in \mathbb{N} \ \Big| \ \underbrace{1+1+\cdots+1}_{m} = 0 \Bigr\};
+		\]
+		если такого $m$ не существует, полагают $\operatorname{char} K = 0$. Далее $m \cdot 1 := \underbrace{1 + \ldots + 1}_m$.
+	\end{definition}
+
+	\begin{theorem}[чему может быть равна характеристика]\label{thm:char-prime}
+		Характеристика любого поля равна либо $0$, либо простому числу $p$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $\operatorname{char} K = m > 0$. Так как $1 \ne 0$, имеем $m \geqslant 2$. Если $m = ab$, $1 < a, b < m$, то $(a\cdot 1)(b \cdot 1) = (ab)\cdot 1 = m \cdot 1 = 0$, причём $a \cdot 1 \ne 0$ и $b \cdot 1 \ne 0$ по минимальности $m$. Но в поле нет делителей нуля~--- противоречие. Значит, $m$ простое.
+	\end{proof}
+
+	\begin{theorem}[простое подполе]\label{thm:prime-field-classification}
+		Пусть $K$~--- поле. Пересечение всех подполей $K$ (\emph{простое подполе}) изоморфно $\mathbb{Q}$, если $\operatorname{char} K = 0$, и $\mathbb{F}_p$, если $\operatorname{char} K = p$.
+	\end{theorem}
+	\begin{proof}
+		Рассмотрим гомоморфизм колец $\varphi: \mathbb{Z} \to K$, $\varphi(n) = n \cdot 1$ ($\varphi(-n) = -\varphi(n)$). Любое подполе содержит $1$, а значит, и $\varphi(\mathbb{Z})$, и все дроби $\varphi(a)\varphi(b)^{-1}$.
+
+		\emph{$\operatorname{char} K = 0$.} Тогда $\varphi$ инъективен, и дроби $\varphi(a)\varphi(b)^{-1}$, $b \ne 0$, образуют подполе, изоморфное $\mathbb{Q}$ (по правилам действий с дробями). Оно содержится в любом подполе, поэтому это и есть простое подполе.
+
+		\emph{$\operatorname{char} K = p$.} Тогда $\ker \varphi = p\mathbb{Z}$, и $\varphi(\mathbb{Z}) \cong \mathbb{Z}/p\mathbb{Z} = \mathbb{F}_p$~--- уже поле. Оно содержится в любом подполе, поэтому это простое подполе.
+	\end{proof}
+
+	\begin{properties}\label{prop:char}
+		\begin{enumerate}
+			\item Характеристика подполя равна характеристике поля (у них общая единица). Например, $\operatorname{char}\mathbb{Q} = \operatorname{char}\mathbb{R} = \operatorname{char}\mathbb{C} = 0$, $\operatorname{char}\mathbb{F}_p = \operatorname{char}\mathbb{F}_p(t) = p$. В частности, поле характеристики $p$ может быть бесконечным.
+			\item Конечное поле имеет характеристику $p > 0$ (иначе оно содержало бы бесконечное поле $\mathbb{Q}$).
+			\item Если $\operatorname{char} K = p$, то $p \cdot a = (p \cdot 1)a = 0$ для всех $a \in K$.
+			\item (\emph{Фробениус}) Если $\operatorname{char} K = p$, то $(a + b)^p = a^p + b^p$ и $(ab)^p = a^pb^p$, то есть $\operatorname{Fr}: a \mapsto a^p$~--- гомоморфизм $K \to K$; он инъективен (если $a^p = 0$, то $a = 0$). Применяя его $n$ раз, получаем $(a + b)^{p^n} = a^{p^n} + b^{p^n}$.
+		\end{enumerate}
+	\end{properties}
+	\begin{proof}
+		\emph{4.} $(a + b)^p = \sum_{k=0}^p \dbinom{p}{k}a^kb^{p-k}$, а $\dbinom{p}{k} = \dfrac{p!}{k!\,(p-k)!}$ при $0 < k < p$ делится на $p$ (числитель делится на $p$, знаменатель~--- нет), то есть эти слагаемые равны $0$ по п.~3.
+	\end{proof}
+
+	\section{Конечные поля}
+
+	\begin{theorem}[число элементов конечного поля]\label{thm:finite-field-size}
+		Пусть $K$~--- конечное поле. Тогда $\operatorname{char} K = p$~--- простое, $K \supset \mathbb{F}_p$ и $|K| = p^n$, где $n = [K:\mathbb{F}_p]$.
+	\end{theorem}
+	\begin{proof}
+		По свойствам~\ref{prop:char} (п.~2) и теореме~\ref{thm:prime-field-classification} $K$ содержит простое подполе, изоморфное $\mathbb{F}_p$; отождествим его с $\mathbb{F}_p$. По теореме~\ref{thm:vector-space} $K$~--- векторное пространство над $\mathbb{F}_p$; оно конечномерно, так как порождается конечным множеством (например, всем $K$). Пусть $n = [K:\mathbb{F}_p]$ и $e_1, \ldots, e_n$~--- базис. Каждый элемент $K$ единственным образом записывается как $c_1e_1 + \ldots + c_ne_n$, $c_i \in \mathbb{F}_p$, а таких наборов $(c_1, \ldots, c_n)$ ровно $p^n$. Значит, $|K| = p^n$.
+	\end{proof}
+
+	\begin{corollary}[несуществование иных конечных полей]
+		Число элементов любого конечного поля~--- степень простого числа. Например, полей из $6$, $10$, $12$ элементов не существует.
+	\end{corollary}
+
+	\begin{lemma}[Ферма]\label{lem:fermat}
+		Если $|K| = q$, то $a^q = a$ для всех $a \in K$, и $x^q - x = \prod\limits_{a \in K}(x - a)$ в $K[x]$.
+	\end{lemma}
+	\begin{proof}
+		$K^* = K \setminus \{0\}$~--- группа по умножению порядка $q - 1$. По теореме Лагранжа порядок элемента $a \in K^*$ делит $q - 1$, поэтому $a^{q-1} = 1$ и $a^q = a$; при $a = 0$ равенство очевидно. Значит, все $q$ элементов $K$~--- корни многочлена $x^q - x$ степени $q$, и по теореме Безу он равен $\prod_{a \in K}(x - a)$.
+	\end{proof}
+
+	\begin{theorem}[существование поля из $p^n$ элементов]\label{thm:finite-field-existence}
+		Для любого простого $p$ и любого $n \in \mathbb{N}$ существует поле из $p^n$ элементов.
+	\end{theorem}
+	\begin{proof}
+		Пусть $q = p^n$, $f(x) = x^q - x \in \mathbb{F}_p[x]$, и $L$~--- расширение $\mathbb{F}_p$, в котором $f$ раскладывается на линейные множители (теорема~\ref{thm:splitting-field}).
+
+		\emph{У $f$ нет кратных корней.} $f'(x) = q x^{q-1} - 1 = -1$, так как $q \cdot 1 = 0$ в $\mathbb{F}_p$. Если $f = (x - a)^2g$ в $L[x]$, то $f' = 2(x - a)g + (x - a)^2 g'$ обращается в $0$ при $x = a$, а $f' = -1$. Значит, у $f$ ровно $q$ различных корней в $L$.
+
+		\emph{Корни образуют поле.} Пусть $K := \{a \in L \mid a^q = a\}$, $|K| = q$. По свойствам~\ref{prop:char} (п.~4) $(a + b)^q = a^q + b^q$, а $(ab)^q = a^qb^q$. Поэтому:
+		\begin{itemize}
+			\item $0, 1 \in K$;
+			\item если $a, b \in K$, то $(a + b)^q = a + b$ и $(ab)^q = ab$, то есть $a + b, ab \in K$;
+			\item если $a \in K$, то $(-a)^q = (-1)^q a^q = -a$ (при $p$ нечётном $q$ нечётно, а при $p = 2$ имеем $-1 = 1$), то есть $-a \in K$;
+			\item если $a \in K$, $a \ne 0$, то $(a^{-1})^q = (a^q)^{-1} = a^{-1}$, то есть $a^{-1} \in K$.
+		\end{itemize}
+		Значит, $K$~--- подполе $L$ из $q = p^n$ элементов.
+	\end{proof}
+
+	\begin{theorem}[единственность поля из $p^n$ элементов]\label{thm:finite-field-unique}
+		Любые два поля из $p^n$ элементов изоморфны. Это поле обозначается $\mathbb{F}_{p^n}$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $|K| = p^n = q$. По теореме~\ref{thm:finite-field-size} $K \supset \mathbb{F}_p$, а по лемме~\ref{lem:fermat} многочлен $x^q - x \in \mathbb{F}_p[x]$ раскладывается над $K$ на линейные множители, и его корни~--- все элементы $K$. Значит, наименьшее поле, содержащее $\mathbb{F}_p$ и все корни $x^q - x$,~--- это само $K$, то есть $K$~--- поле разложения $x^q - x$ над $\mathbb{F}_p$ (определение~\ref{def:splitting-field}).
+
+		Пусть $K'$~--- ещё одно поле из $q$ элементов; аналогично, $K'$~--- поле разложения $x^q - x$ над своим простым подполем $\mathbb{F}_p'$. Простые подполя изоморфны: $\sigma: \mathbb{F}_p \to \mathbb{F}_p'$, $m \cdot 1 \mapsto m \cdot 1'$. Коэффициенты $x^q - x$ равны $0, \pm 1$, поэтому $(x^q - x)^\sigma = x^q - x$. По лемме~\ref{lem:extend-iso} $\sigma$ продолжается до изоморфизма $K \to K'$.
+	\end{proof}
+
+	\begin{note}
+		В конспекте по алгебре единственность доказана по-другому: через образующую мультипликативной группы и разложение $x^{p^n} - x$ на неприводимые множители. Там же получена формула $\sum_{d \mid n} d \cdot I_p(d) = p^n$ для числа $I_p(d)$ нормированных неприводимых многочленов степени $d$ над $\mathbb{F}_p$.
+	\end{note}
+
+	\begin{lemma}\label{lem:lcm-order}
+		Пусть $A$~--- конечная абелева группа, $x, y \in A$. Тогда в $A$ есть элемент порядка $\operatorname{lcm}\bigl(\operatorname{ord}(x), \operatorname{ord}(y)\bigr)$.
+	\end{lemma}
+	\begin{proof}
+		Пусть $\operatorname{ord}(x) = a = p_1^{e_1} \cdots p_k^{e_k}$, $\operatorname{ord}(y) = b = p_1^{f_1} \cdots p_k^{f_k}$. Положим
+		\[
+		a' := \prod_{e_i \geqslant f_i} p_i^{e_i}, \qquad b' := \prod_{e_i < f_i} p_i^{f_i}.
+		\]
+		Тогда $a' \mid a$, $b' \mid b$, $\gcd(a', b') = 1$ и $a'b' = \operatorname{lcm}(a, b)$. Элементы $x_0 := x^{a/a'}$ и $y_0 := y^{b/b'}$ имеют порядки $a'$ и $b'$. Если $(x_0y_0)^t = e$, то $x_0^t = y_0^{-t} \in \langle x_0 \rangle \cap \langle y_0 \rangle$. Порядки этих подгрупп взаимно просты, поэтому по теореме Лагранжа пересечение тривиально: $x_0^t = y_0^t = e$, откуда $a' \mid t$, $b' \mid t$, то есть $a'b' \mid t$. Обратно, $(x_0y_0)^{a'b'} = e$ (группа абелева). Значит, $\operatorname{ord}(x_0y_0) = a'b'$.
+	\end{proof}
+
+	\begin{theorem}[цикличность мультипликативной группы]\label{thm:fq-cyclic}
+		Пусть $K$~--- конечное поле, $|K| = q$. Тогда группа $(K \setminus \{0\}; \cdot)$ циклическая: существует $\gamma \in K$ с $\operatorname{ord}(\gamma) = q - 1$, и $K = \{0, 1, \gamma, \gamma^2, \ldots, \gamma^{q-2}\}$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $\gamma \in K^*$~--- элемент максимального порядка $d$. Для любого $b \in K^*$ имеем $\operatorname{ord}(b) \mid d$: иначе $\operatorname{lcm}(d, \operatorname{ord}(b)) > d$, и по лемме~\ref{lem:lcm-order} нашёлся бы элемент большего порядка. Значит, $b^d = 1$ для всех $b \in K^*$, то есть все $q - 1$ элементов $K^*$~--- корни $x^d - 1$. Корней у него не больше $d$, поэтому $d \geqslant q - 1$; а $d \mid q - 1$ по теореме Лагранжа. Итак, $d = q - 1$.
+	\end{proof}
+
+	\section{Сепарабельные расширения}
+
+	\begin{definition}[Сепарабельность]\label{def:separable}
+		Многочлен $f \in K[x]$ называется \emph{сепарабельным}, если у него нет кратных корней в поле разложения (то есть в любом расширении, где он раскладывается на линейные множители). Алгебраический над $K$ элемент $\alpha$ называется \emph{сепарабельным над $K$}, если его минимальный многочлен сепарабелен. Алгебраическое расширение $L/K$ называется \emph{сепарабельным}, если каждый элемент $\alpha \in L$ сепарабелен над $K$.
+	\end{definition}
+
+	\begin{lemma}[кратные корни и производная]\label{lem:multiple-roots}
+		Многочлен $f \in K[x]$ имеет кратный корень (в поле разложения) $\Leftrightarrow$ $\gcd(f, f') \ne 1$ (НОД вычисляется в $K[x]$).
+	\end{lemma}
+	\begin{proof}
+		Алгоритм Евклида использует только деление с остатком, поэтому $\gcd(f, f')$, вычисленный в $K[x]$ и в $E[x]$ для любого $E \supset K$, один и тот же. Пусть $E$~--- поле разложения $f$.
+
+		($\Rightarrow$) Если $f = (x - a)^2g$, то $f' = 2(x-a)g + (x - a)^2g'$, и $x - a$~--- общий делитель $f$ и $f'$ в $E[x]$.
+
+		($\Leftarrow$) Если $d = \gcd(f, f')$ непостоянен, то $d \mid f$ имеет корень $a \in E$, общий для $f$ и $f'$. Пусть $f = (x - a)g$; тогда $f' = g + (x - a)g'$, и $0 = f'(a) = g(a)$, то есть $(x - a) \mid g$ и $a$~--- кратный корень $f$.
+	\end{proof}
+
+	\begin{theorem}[критерий сепарабельности неприводимого многочлена]\label{thm:sep-criterion}
+		Неприводимый $f \in K[x]$ сепарабелен $\Leftrightarrow$ $f' \ne 0$.
+	\end{theorem}
+	\begin{proof}
+		$\gcd(f, f')$ делит неприводимый $f$, поэтому равен $1$ или $f$ (с точностью до константы). Второе означает $f \mid f'$, а так как $\deg f' < \deg f$, это равносильно $f' = 0$. Остаётся применить лемму~\ref{lem:multiple-roots}.
+	\end{proof}
+
+	\begin{corollary}\label{cor:char0-separable}
+		\begin{enumerate}
+			\item Если $\operatorname{char} K = 0$, то любой неприводимый $f \in K[x]$ сепарабелен, и любое алгебраическое расширение $L/K$ сепарабельно. В частности, сепарабельны все конечные расширения $\mathbb{Q}$.
+			\item Любое конечное расширение конечного поля сепарабельно.
+		\end{enumerate}
+	\end{corollary}
+	\begin{proof}
+		\emph{1.} Если $f = a_nx^n + \ldots$, $n \geqslant 1$, $a_n \ne 0$, то старший коэффициент $f'$ равен $n a_n \ne 0$ (в характеристике $0$ $n \cdot 1 \ne 0$). Значит, $f' \ne 0$.
+
+		\emph{2.} Пусть $\operatorname{char} K = p$, $K$ конечно, $f \in K[x]$ неприводим и $f' = 0$. Тогда при каждом $x^i$ с $p \nmid i$ коэффициент нулевой: $f = \sum_j a_j x^{pj}$. Гомоморфизм Фробениуса $a \mapsto a^p$ инъективен, а $K$ конечно, поэтому он биективен: $a_j = b_j^p$. Тогда по свойствам~\ref{prop:char} (п.~4) $f = \sum_j b_j^p (x^j)^p = \left(\sum_j b_j x^j\right)^p$~--- приводим. Противоречие.
+	\end{proof}
+
+	\begin{example}[несепарабельное расширение]\label{ex:inseparable}
+		Пусть $K = \mathbb{F}_p(t)$, $f = x^p - t \in K[x]$, $s$~--- корень $f$ в поле разложения $L = K(s)$. Тогда $f = x^p - s^p = (x - s)^p$~--- единственный корень $s$ кратности $p$, $f' = px^{p-1} = 0$.
+
+		$f$ неприводим над $K$: если $g \in K[x]$~--- нормированный делитель $f$ степени $0 < k < p$, то $g = (x - s)^k$, и коэффициент при $x^{k-1}$ равен $-ks \in K$; так как $k \ne 0$ в $\mathbb{F}_p$, получаем $s \in K$, то есть $t = \bigl(\frac{u}{v}\bigr)^p$, $tv^p = u^p$ при $u, v \in \mathbb{F}_p[t]$. Сравнивая степени по $t$: $1 + p\deg v = p\deg u$~--- противоречие по модулю $p$.
+
+		Итак, $[L:K] = p$ (теорема~\ref{thm:Kalpha}), а расширение $L/K$ несепарабельно.
+	\end{example}
+
+	\begin{note}\label{note:sep-sub}
+		Если $L/K$ сепарабельно и $K \subset F \subset L$, то $L/F$ сепарабельно: минимальный многочлен элемента над $F$ делит его минимальный многочлен над $K$ (теорема~\ref{thm:min-poly}), у которого нет кратных корней.
+	\end{note}
+
+	\section{Теорема о примитивном элементе}
+
+	\begin{theorem}[о примитивном элементе]\label{thm:primitive-element}
+		Пусть $L/K$~--- конечное сепарабельное расширение. Тогда $L = K(\theta)$ для некоторого $\theta \in L$ (\emph{примитивного элемента}). В частности, это верно для любого конечного расширения $L/\mathbb{Q}$ (следствие~\ref{cor:char0-separable}).
+	\end{theorem}
+	\begin{proof}
+		\emph{Случай конечного $K$.} Тогда $L$ тоже конечно ($|L| = |K|^{[L:K]}$), и по теореме~\ref{thm:fq-cyclic} $L^* = \{1, \gamma, \gamma^2, \ldots\}$. Значит, $L = K(\gamma)$.
+
+		\emph{Случай бесконечного $K$.} Сначала докажем лемму.
+
+		\smallskip
+		\noindent\textbf{Лемма.} \emph{Пусть $K$ бесконечно, $\alpha, \beta$ алгебраичны над $K$, причём $\beta$ сепарабелен над $K$. Тогда существует $c \in K$ такое, что $K(\alpha, \beta) = K(\alpha + c\beta)$.}
+
+		\emph{Доказательство леммы.} Пусть $f, g \in K[x]$~--- минимальные многочлены $\alpha, \beta$, $\deg f = m$, $\deg g = n$, и $M$~--- поле разложения $fg$ над $K(\alpha, \beta)$, в котором
+		\[
+		f(x) = \prod_{i=1}^m (x - \alpha_i), \qquad g(x) = \prod_{j=1}^n (x - \beta_j), \qquad \alpha_1 = \alpha, \ \beta_1 = \beta,
+		\]
+		причём $\beta_1, \ldots, \beta_n$ попарно различны (сепарабельность $\beta$).
+
+		\emph{Выбор $c$.} Так как $K$ бесконечно, можно выбрать $c \in K$, отличное от конечного набора значений
+		\[
+		\frac{\alpha_i - \alpha}{\beta - \beta_j}, \qquad 1 \leqslant i \leqslant m, \ \ 2 \leqslant j \leqslant n.
+		\]
+		Положим $\theta := \alpha + c\beta$. Очевидно, $K(\theta) \subset K(\alpha, \beta)$.
+
+		\emph{$K(\alpha,\beta) \subset K(\theta)$.} Рассмотрим $h(x) := f(\theta - cx) \in K(\theta)[x]$. Тогда $h(\beta) = f(\alpha) = 0$. При $j \ne 1$
+		\[
+		h(\beta_j) = f\bigl(\alpha + c(\beta - \beta_j)\bigr) \ne 0,
+		\]
+		так как иначе $\alpha + c(\beta - \beta_j) = \alpha_i$ для некоторого $i$, то есть $c = \dfrac{\alpha_i - \alpha}{\beta - \beta_j}$~--- исключённое значение. Значит, единственный общий корень $h$ и $g$ в $M$~--- это $\beta$, причём он простой корень $g$. Поэтому $\gcd(h, g) = x - \beta$ (в $M[x]$). Но $\gcd(h, g)$ вычисляется алгоритмом Евклида в $K(\theta)[x]$ и не зависит от поля (лемма~\ref{lem:multiple-roots}), значит, $x - \beta \in K(\theta)[x]$, то есть $\beta \in K(\theta)$. Тогда и $\alpha = \theta - c\beta \in K(\theta)$. Лемма доказана.
+
+		\smallskip
+		\emph{Завершение.} Пусть $L = K(e_1, \ldots, e_d)$ (например, $e_i$~--- базис $L$ над $K$). Индукцией по $d$ докажем, что $L = K(\theta)$. При $d = 1$ доказывать нечего. По предположению индукции $K(e_1, \ldots, e_{d-1}) = K(\theta')$, и $L = K(\theta', e_d)$. Элемент $e_d$ сепарабелен над $K$, $\theta'$ алгебраичен (теорема~\ref{thm:finite-algebraic}), и по лемме $L = K(\theta' + ce_d)$.
+	\end{proof}
+
+	\begin{example}
+		$\mathbb{Q}(\sqrt2, \sqrt3) = \mathbb{Q}(\sqrt2 + \sqrt3)$ (см. пример выше).
+	\end{example}
+
+	\begin{note}
+		Где в доказательстве нужна сепарабельность: в выборе $c$ используется, что корни $\beta_j$ попарно различны (иначе $\beta - \beta_j = 0$ и $\gcd(h, g)$ может иметь степень $> 1$). Без сепарабельности теорема неверна: например, расширение $\mathbb{F}_p(s, t)/\mathbb{F}_p(s^p, t^p)$ (степени $p^2$) не имеет примитивного элемента (без доказательства).
+	\end{note}
+
+	\section{Гомоморфизмы полей}
+
+	\begin{definition}[Гомоморфизм полей]\label{def:field-hom}
+		Отображение $f: K \to L$ между полями называется \emph{гомоморфизмом}, если $f(a+b) = f(a)+f(b)$ и $f(ab) = f(a)f(b)$ для всех $a, b \in K$. Гомоморфизм $f \equiv 0$ называется \emph{нулевым}.
+	\end{definition}
+
+	\begin{statement}\label{stat:hom-0-1}
+		Для любого гомоморфизма полей $f(0) = 0$; для ненулевого $f(1) = 1$.
+	\end{statement}
+	\begin{proof}
+		$f(a) = f(a + 0) = f(a) + f(0)$, откуда $f(0) = 0$. Далее $f(1) = f(1)^2$, то есть $f(1) \in \{0, 1\}$; если $f(1) = 0$, то $f(x) = f(x)f(1) = 0$ для всех $x$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:hom-mono}
+		Ненулевой гомоморфизм полей $f: K \to L$~--- мономорфизм (инъекция).
+	\end{theorem}
+	\begin{proof}
+		Если $f(x_1) = f(x_2)$, $x_1 \ne x_2$, то $f(1) = f(x_1 - x_2)\,f\bigl((x_1 - x_2)^{-1}\bigr) = 0$, и $f \equiv 0$~--- противоречие.
+	\end{proof}
+
+	\begin{theorem}\label{thm:endo-iso}
+		Пусть $L/K$~--- конечное расширение, $f: L \to L$~--- мономорфизм, тождественный на $K$. Тогда $f$~--- изоморфизм (автоморфизм $L$).
+	\end{theorem}
+	\begin{proof}
+		$f$ является $K$-линейным: $f(k_1l_1 + k_2l_2) = f(k_1)f(l_1) + f(k_2)f(l_2) = k_1f(l_1) + k_2f(l_2)$. Итак, $f$~--- инъективное линейное отображение конечномерного пространства $L$ в себя, и по лемме~\ref{lem:linear-bijection} оно биективно.
+	\end{proof}
+
+	\section{Нормальные расширения. Поле разложения многочлена и его нормальность}
+
+	\begin{definition}[Нормальное расширение]\label{def:normal-extension}
+		Конечное расширение $L/K$ называется \emph{нормальным}, если для любого $\alpha \in L$ его минимальный многочлен над $K$ раскладывается над $L$ на линейные множители. Эквивалентно: если неприводимый многочлен из $K[x]$ имеет корень в $L$, то все его корни лежат в $L$.
+	\end{definition}
+
+	\begin{example}
+		\begin{enumerate}
+			\item $\mathbb{C}/\mathbb{R}$ и $\mathbb{Q}(\sqrt2)/\mathbb{Q}$~--- нормальные.
+			\item Любое расширение степени $2$ нормально. Пусть $\alpha \in L \setminus K$; его минимальный многочлен имеет степень $2$ (следствие~\ref{cor:deg-divides}): $f(x) = x^2 - px + q$. Второй корень $\beta = p - \alpha \in L$ (теорема Виета), и $f$ раскладывается над $L$. Для $\alpha \in K$ минимальный многочлен $x - \alpha$.
+			\item $\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$ не нормально: $x^3 - 2$ неприводим и имеет корень $\sqrt[3]{2}$, но два других его корня $\omega\sqrt[3]2$, $\omega^2\sqrt[3]2$ ($\omega = -\frac12 + \frac{\sqrt3}{2}i$) невещественные, а $\mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$.
+		\end{enumerate}
+	\end{example}
+
+	\begin{theorem}[нормальность поля разложения]\label{thm:splitting-normal}
+		Поле разложения любого многочлена $f \in K[x]$ над $K$ является нормальным расширением $K$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $L = K(\alpha_1, \ldots, \alpha_n)$, где $\alpha_i$~--- корни $f$. Пусть $\beta \in L$, $g$~--- минимальный многочлен $\beta$ над $K$, $M \supset L$~--- расширение, где $g$ раскладывается (теорема~\ref{thm:splitting-field}), и $\gamma \in M$~--- произвольный корень $g$. Достаточно доказать, что $\gamma \in L$.
+
+		По лемме~\ref{lem:iso-simple-ext} (при $\sigma = \operatorname{id}_K$) есть изоморфизм $\sigma: K(\beta) \to K(\gamma)$, $\sigma|_K = \operatorname{id}$, $\sigma(\beta) = \gamma$. Так как $f \in K[x]$, имеем $f^\sigma = f$. Поле $L$~--- поле разложения $f$ над $K(\beta)$, а $L(\gamma) = K(\gamma)(\alpha_1, \ldots, \alpha_n)$~--- поле разложения $f$ над $K(\gamma)$. По лемме~\ref{lem:extend-iso} $\sigma$ продолжается до изоморфизма $\tau: L \to L(\gamma)$, $\tau|_K = \operatorname{id}$.
+
+		Так как $\tau$ тождественен на $K$, а $f \in K[x]$, то $f(\tau(\alpha_i)) = \tau(f(\alpha_i)) = 0$, то есть $\tau(\alpha_i)$~--- снова корень $f$, лежащий в $L$. Поэтому
+		\[
+		\tau(L) = K\bigl(\tau(\alpha_1), \ldots, \tau(\alpha_n)\bigr) \subset L,
+		\]
+		и $\gamma = \tau(\beta) \in L$.
+	\end{proof}
+
+	\begin{statement}\label{stat:normal-is-splitting}
+		Если $L/K$~--- нормальное расширение, то $L$~--- поле разложения некоторого многочлена $f \in K[x]$.
+	\end{statement}
+	\begin{proof}
+		Пусть $e_1, \ldots, e_n$~--- базис $L$ над $K$, $f_i$~--- минимальный многочлен $e_i$, $f := f_1 \cdots f_n$. По нормальности каждый $f_i$, а значит, и $f$, раскладывается над $L$. Поле, порождённое над $K$ всеми корнями $f$, содержится в $L$ и содержит все $e_i$, то есть равно $L$.
+	\end{proof}
+
+	\begin{theorem}[критерии нормальности]\label{thm:normal-equivalent}
+		Для конечного расширения $L/K$ равносильны:
+		\begin{enumerate}
+			\item[(1)] $L/K$ нормально;
+			\item[(2)] для любого расширения $E \supset L$ и любого мономорфизма $\sigma: L \to E$ с $\sigma|_K = \operatorname{id}$ выполнено $\sigma(L) = L$;
+			\item[(3)] $L$~--- поле разложения некоторого многочлена $f \in K[x]$ над $K$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		(3)~$\Rightarrow$~(1)~--- теорема~\ref{thm:splitting-normal}, (1)~$\Rightarrow$~(3)~--- утверждение~\ref{stat:normal-is-splitting}.
+
+		\emph{(1) $\Rightarrow$ (2).} Пусть $\alpha \in L$, $f$~--- его минимальный многочлен. Так как $\sigma|_K = \operatorname{id}$, имеем $f(\sigma(\alpha)) = \sigma(f(\alpha)) = 0$. По (1) $f = \prod (x - \alpha_i)$, $\alpha_i \in L$, поэтому $\sigma(\alpha) = \alpha_i$ для некоторого $i$, то есть $\sigma(L) \subset L$. По теореме~\ref{thm:endo-iso} мономорфизм $\sigma: L \to L$ сюръективен: $\sigma(L) = L$.
+
+		\emph{(2) $\Rightarrow$ (1).} Пусть $\alpha \in L$, $f$~--- его минимальный многочлен, $e_1, \ldots, e_m$~--- базис $L$ над $K$, $f_i$~--- минимальный многочлен $e_i$, $g := ff_1\cdots f_m$. Пусть $N$~--- поле разложения $g$ над $L$; оно же~--- поле разложения $g$ над $K$ (так как $L = K(e_1, \ldots, e_m)$ и все $e_i$~--- корни $g$).
+
+		Пусть $\beta \in N$~--- произвольный корень $f$. По лемме~\ref{lem:iso-simple-ext} есть изоморфизм $\sigma_1: K(\alpha) \to K(\beta)$, $\sigma_1|_K = \operatorname{id}$, $\sigma_1(\alpha) = \beta$. Поле $N$~--- поле разложения $g$ и над $K(\alpha)$, и над $K(\beta)$, а $g^{\sigma_1} = g$, поэтому по лемме~\ref{lem:extend-iso} $\sigma_1$ продолжается до изоморфизма $\tau: N \to N$. Мономорфизм $\tau|_L: L \to N$ тождественен на $K$, и по (2) $\tau(L) = L$. Значит, $\beta = \tau(\alpha) \in L$. Все корни $f$ лежат в $L$, то есть $f$ раскладывается над $L$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:normal-tower}
+		Если $K \subset F \subset L$ и $L/K$ нормально, то $L/F$ нормально.
+	\end{theorem}
+	\begin{proof}
+		Пусть $\alpha \in L$, $f$~--- минимальный многочлен $\alpha$ над $K$, $g$~--- над $F$. Так как $f \in F[x]$ и $f(\alpha) = 0$, по теореме~\ref{thm:min-poly} $g \mid f$. Многочлен $f$ раскладывается над $L$ на линейные множители, значит, и его делитель $g$.
+	\end{proof}
+
+	\begin{example}[контрпримеры для башни $K \subset F \subset L$]
+		\begin{enumerate}
+			\item $L/F$ и $F/K$ нормальны $\not\Rightarrow$ $L/K$ нормально: $\mathbb{Q} \subset \mathbb{Q}(\sqrt2) \subset \mathbb{Q}(\sqrt[4]{2})$. Обе ступени степени $2$, а у $x^4 - 2$ есть корни $\pm i\sqrt[4]{2} \notin \mathbb{R}$.
+			\item $L/K$ нормально $\not\Rightarrow$ $F/K$ нормально: $K = \mathbb{Q}$, $F = \mathbb{Q}(\sqrt[3]{2})$, $L$~--- поле разложения $x^3 - 2$.
+		\end{enumerate}
+	\end{example}
+
+	\section{Группа Галуа. Автоморфизмы и корни многочленов}
+
+	\begin{definition}[Автоморфизм, группа Галуа]\label{def:galois-group}
+		\emph{Автоморфизмом} поля $L$ называется изоморфизм $L \to L$; автоморфизмы образуют группу $\operatorname{Aut}(L)$ по композиции.
+
+		\emph{Группой Галуа} расширения $L/K$ называется группа всех автоморфизмов $L$, тождественных на $K$:
+		\[
+		\operatorname{Gal}(L/K) := \{ \sigma \in \operatorname{Aut}(L) \mid \sigma(k) = k \ \ \forall k \in K \}.
+		\]
+		Это подгруппа $\operatorname{Aut}(L)$: тождественное отображение, композиция и обратный к автоморфизмам, тождественным на $K$, тождественны на $K$.
+	\end{definition}
+
+	\begin{note}
+		Любой автоморфизм тождественен на простом подполе: $\sigma(1) = 1$, значит, $\sigma(m \cdot 1) = m \cdot 1$ и $\sigma\bigl((m\cdot 1)(n \cdot 1)^{-1}\bigr) = (m \cdot 1)(n \cdot 1)^{-1}$. Поэтому, например, $\operatorname{Aut}(L) = \operatorname{Gal}(L/\mathbb{Q})$ при $\operatorname{char} L = 0$.
+	\end{note}
+
+	\begin{theorem}[автоморфизм переводит корни в корни]\label{thm:aut-root}
+		Пусть $\sigma \in \operatorname{Gal}(L/K)$, $f \in K[x]$ и $f(\alpha) = 0$, $\alpha \in L$. Тогда $f(\sigma(\alpha)) = 0$. Иначе говоря, $\sigma$ переставляет корни $f$, лежащие в $L$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $f = a_nx^n + \ldots + a_0$, $a_i \in K$, $\sigma(a_i) = a_i$. Так как $\sigma$~--- гомоморфизм,
+		\[
+		f(\sigma(\alpha)) = a_n\sigma(\alpha)^n + \ldots + a_0 = \sigma\bigl(a_n\alpha^n + \ldots + a_0\bigr) = \sigma(0) = 0.
+		\]
+		Так как $\sigma$ инъективен, а корней $f$ в $L$ конечное число, $\sigma$ осуществляет их перестановку.
+	\end{proof}
+
+	\begin{corollary}[группа Галуа как группа перестановок корней]\label{cor:gal-in-Sn}
+		Пусть $L = K(\alpha_1, \ldots, \alpha_n)$~--- поле разложения $f \in K[x]$, $\alpha_1, \ldots, \alpha_n$~--- различные корни $f$. Тогда отображение
+		\[
+		\operatorname{Gal}(L/K) \to S_n, \qquad \sigma \mapsto \pi_\sigma, \quad \text{где } \sigma(\alpha_i) = \alpha_{\pi_\sigma(i)},
+		\]
+		--- инъективный гомоморфизм групп. В частности, $|\operatorname{Gal}(L/K)|$ делит $n!$.
+	\end{corollary}
+	\begin{proof}
+		$\pi_\sigma$~--- перестановка по теореме~\ref{thm:aut-root}; $\pi_{\sigma\tau} = \pi_\sigma\pi_\tau$, так как $\sigma\tau(\alpha_i) = \sigma(\alpha_{\pi_\tau(i)}) = \alpha_{\pi_\sigma\pi_\tau(i)}$. Если $\pi_\sigma = \operatorname{id}$, то $\sigma$ тождествен на $K$ и на всех $\alpha_i$, а каждый элемент $L$~--- многочлен от $\alpha_i$ с коэффициентами из $K$ (по теореме~\ref{thm:Kalpha}, применённой последовательно); значит, $\sigma = \operatorname{id}$. Делимость~--- теорема Лагранжа.
+	\end{proof}
+
+	\begin{statement}[транзитивность действия на корнях]\label{stat:transitive}
+		Пусть $L/K$ нормально, $f \in K[x]$ неприводим, $\alpha, \beta \in L$~--- корни $f$. Тогда существует $\sigma \in \operatorname{Gal}(L/K)$ с $\sigma(\alpha) = \beta$.
+	\end{statement}
+	\begin{proof}
+		По лемме~\ref{lem:iso-simple-ext} есть изоморфизм $\sigma_1: K(\alpha) \to K(\beta)$, $\sigma_1|_K = \operatorname{id}$, $\sigma_1(\alpha) = \beta$. По теореме~\ref{thm:normal-equivalent} $L$~--- поле разложения некоторого $g \in K[x]$ над $K$, а значит, и над $K(\alpha)$, и над $K(\beta)$; $g^{\sigma_1} = g$. По лемме~\ref{lem:extend-iso} $\sigma_1$ продолжается до изоморфизма $\sigma: L \to L$, тождественного на $K$.
+	\end{proof}
+
+	\begin{example}
+		\begin{enumerate}
+			\item $\operatorname{Gal}(\mathbb{Q}(\sqrt2)/\mathbb{Q}) = \{\operatorname{id}, \ a + b\sqrt2 \mapsto a - b\sqrt2\}$: $\sigma(\sqrt2)$~--- корень $x^2 - 2$, то есть $\pm\sqrt2$, и оба варианта реализуются (утверждение~\ref{stat:transitive}).
+			\item $\operatorname{Gal}(\mathbb{C}/\mathbb{R}) = \{\operatorname{id}, \ z \mapsto \overline{z}\}$ (аналогично, $\sigma(i) = \pm i$).
+			\item $\operatorname{Gal}(\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}) = \{\operatorname{id}\}$: $\sigma(\sqrt[3]{2})$~--- корень $x^3 - 2$ в $\mathbb{Q}(\sqrt[3]2) \subset \mathbb{R}$, а вещественный корень один. Здесь $|\operatorname{Gal}| = 1 < 3 = [\mathbb{Q}(\sqrt[3]2):\mathbb{Q}]$.
+		\end{enumerate}
+	\end{example}
+
+	\begin{theorem}[неравенство на порядок группы Галуа]\label{thm:gal-ineq}
+		Для конечного расширения $L/K$
+		\[
+		|\operatorname{Gal}(L/K)| \leqslant [L:K].
+		\]
+	\end{theorem}
+	\begin{proof}
+		\emph{Сепарабельный случай (в частности, $\operatorname{char} K = 0$).} По теореме~\ref{thm:primitive-element} $L = K(\theta)$; пусть $f$~--- минимальный многочлен $\theta$, $\deg f = [L:K]$ (теорема~\ref{thm:Kalpha}). Любой $\sigma \in \operatorname{Gal}(L/K)$ однозначно определяется значением $\sigma(\theta)$: элементы $L$ имеют вид $g(\theta)$, $g \in K[x]$, и $\sigma(g(\theta)) = g(\sigma(\theta))$. А $\sigma(\theta)$~--- корень $f$ (теорема~\ref{thm:aut-root}), их не больше $\deg f$. Значит, $|\operatorname{Gal}(L/K)| \leqslant \deg f = [L:K]$.
+
+		\emph{Общий случай}~--- следствие~\ref{cor:aut-count-bound} теоремы о линейной независимости автоморфизмов (ниже; её доказательство не использует эту теорему).
+	\end{proof}
+
+	\begin{definition}[Расширение Галуа]
+		Конечное нормальное сепарабельное расширение называется \emph{расширением Галуа}. В характеристике $0$ (в частности, для подполей $\mathbb{C}$) это просто конечное нормальное расширение (следствие~\ref{cor:char0-separable}).
+	\end{definition}
+
+	\begin{theorem}[равенство для нормальных расширений]\label{thm:galois-order}
+		Пусть $L/K$~--- расширение Галуа, $L = K(\theta)$ (теорема~\ref{thm:primitive-element}), $f$~--- минимальный многочлен $\theta$. Тогда
+		\[
+		|\operatorname{Gal}(L/K)| = [L:K] = \deg f.
+		\]
+	\end{theorem}
+	\begin{proof}
+		$[L:K] = \deg f =: n$ по теореме~\ref{thm:Kalpha}, причём каждый элемент $L$ единственным образом записывается как $a_0 + a_1\theta + \ldots + a_{n-1}\theta^{n-1}$, $a_i \in K$. По нормальности $f$ раскладывается над $L$, а по сепарабельности его корни $\theta = \theta_1, \ldots, \theta_n \in L$ попарно различны. Докажем, что отображение $\operatorname{Gal}(L/K) \to \{\theta_1, \ldots, \theta_n\}$, $\sigma \mapsto \sigma(\theta)$, биективно.
+
+		\emph{Корректность}~--- теорема~\ref{thm:aut-root}. \emph{Инъективность:} $\sigma$ определяется значением $\sigma(\theta)$ (см. доказательство теоремы~\ref{thm:gal-ineq}).
+
+		\emph{Сюръективность.} Зафиксируем $k$ и положим
+		\[
+		\sigma\bigl(a_0 + a_1\theta + \ldots + a_{n-1}\theta^{n-1}\bigr) := a_0 + a_1\theta_k + \ldots + a_{n-1}\theta_k^{n-1}.
+		\]
+		Это определено корректно (запись единственна), аддитивно, тождественно на $K$ и $\sigma(\theta) = \theta_k$. Мультипликативность: пусть $x = g(\theta)$, $y = h(\theta)$, $\deg g, \deg h < n$, и $gh = qf + r$, $\deg r < n$. Так как $f(\theta) = f(\theta_k) = 0$,
+		\[
+		\sigma(xy) = \sigma\bigl(r(\theta)\bigr) = r(\theta_k) = (gh)(\theta_k) = g(\theta_k)h(\theta_k) = \sigma(x)\sigma(y).
+		\]
+		Итак, $\sigma$~--- ненулевой гомоморфизм $L \to L$, тождественный на $K$; по теоремам~\ref{thm:hom-mono} и~\ref{thm:endo-iso} он~--- автоморфизм, то есть $\sigma \in \operatorname{Gal}(L/K)$. (Можно и сослаться на утверждение~\ref{stat:transitive}.)
+	\end{proof}
+
+	\begin{note}[важно: нормальности без сепарабельности не хватает]
+		В характеристике $p$ равенство $|\operatorname{Gal}(L/K)| = [L:K]$ для нормального, но несепарабельного расширения может нарушаться. В примере~\ref{ex:inseparable} расширение $L = K(s)$, $K = \mathbb{F}_p(t)$, нормально ($L$~--- поле разложения $x^p - t = (x - s)^p$), $[L:K] = p$, но $\operatorname{Gal}(L/K) = \{\operatorname{id}\}$: $\sigma(s)$~--- корень $(x - s)^p$, то есть $\sigma(s) = s$. В характеристике $0$ (и для конечных полей) нормальности достаточно.
+	\end{note}
+
+	\section{Теорема о линейной независимости автоморфизмов}
+
+	\begin{theorem}[Дедекинда, о линейной независимости автоморфизмов]\label{thm:dedekind}
+		Пусть $\sigma_1, \ldots, \sigma_n$~--- попарно различные автоморфизмы поля $L$. Тогда они линейно независимы над $L$: если $\alpha_1, \ldots, \alpha_n \in L$ и
+		\[
+		\alpha_1\sigma_1(x) + \ldots + \alpha_n\sigma_n(x) = 0 \qquad \forall x \in L,
+		\]
+		то $\alpha_1 = \ldots = \alpha_n = 0$.
+	\end{theorem}
+	\begin{proof}
+		Допустим противное. Среди нетривиальных соотношений выберем такое, у которого число $m$ ненулевых коэффициентов минимально; перенумеровав, считаем
+		\[
+		\alpha_1\sigma_1(x) + \ldots + \alpha_m\sigma_m(x) = 0 \quad \forall x \in L, \qquad \alpha_1, \ldots, \alpha_m \ne 0.
+		\]
+		Если $m = 1$, то при $x = 1$ получаем $\alpha_1 = 0$~--- противоречие. Пусть $m \geqslant 2$. Так как $\sigma_1 \ne \sigma_2$, найдётся $y \in L$ с $\sigma_1(y) \ne \sigma_2(y)$. Подставив $yx$ вместо $x$, получаем $\sum_{i=1}^m \alpha_i\sigma_i(y)\sigma_i(x) = 0$; умножив исходное соотношение на $\sigma_1(y)$, получаем $\sum_{i=1}^m \alpha_i\sigma_1(y)\sigma_i(x) = 0$. Вычитая,
+		\[
+		\sum_{i=2}^m \alpha_i\bigl(\sigma_i(y) - \sigma_1(y)\bigr)\sigma_i(x) = 0 \qquad \forall x \in L.
+		\]
+		Здесь не больше $m - 1$ ненулевых коэффициентов, причём коэффициент при $\sigma_2$ равен $\alpha_2\bigl(\sigma_2(y) - \sigma_1(y)\bigr) \ne 0$. Это нетривиальное соотношение короче минимального~--- противоречие.
+	\end{proof}
+
+	\begin{corollary}[общий случай неравенства]\label{cor:aut-count-bound}
+		Пусть $L/K$~--- расширение, $\sigma_1, \ldots, \sigma_n$~--- попарно различные автоморфизмы $L$, тождественные на $K$. Тогда $[L:K] \geqslant n$. В частности, $|\operatorname{Gal}(L/K)| \leqslant [L:K]$.
+	\end{corollary}
+	\begin{proof}
+		Если $[L:K] = \infty$, доказывать нечего. Пусть $m := [L:K] < n$, $w_1, \ldots, w_m$~--- базис $L$ над $K$. Однородная система над $L$
+		\[
+		\sum_{i=1}^n \sigma_i(w_j)\,c_i = 0, \qquad j = 1, \ldots, m,
+		\]
+		из $m$ уравнений с $n > m$ неизвестными имеет ненулевое решение $(c_1, \ldots, c_n)$. Для любого $x = \sum_j a_jw_j$, $a_j \in K$, имеем (так как $\sigma_i(a_j) = a_j$)
+		\[
+		\sum_{i=1}^n c_i\sigma_i(x) = \sum_{j=1}^m a_j \sum_{i=1}^n c_i\sigma_i(w_j) = 0,
+		\]
+		~--- нетривиальное соотношение, противоречащее теореме~\ref{thm:dedekind}.
+	\end{proof}
+
+	\section{Теорема Артина о неподвижных элементах}
+
+	\begin{definition}[Поле инвариантов]\label{def:fixed-field}
+		Пусть $H$~--- подгруппа $\operatorname{Aut}(L)$. Положим
+		\[
+		L^H := \left\{ x \in L \mid \sigma(x) = x \ \ \forall \sigma \in H \right\}
+		\]
+		--- множество неподвижных относительно $H$ элементов.
+	\end{definition}
+
+	\begin{statement}\label{stat:fixed-field-subfield}
+		$L^H$~--- подполе $L$. Если $H < \operatorname{Gal}(L/K)$, то $K \subset L^H$. Для промежуточного поля $K \subset F \subset L$ группа $\operatorname{Gal}(L/F)$~--- подгруппа $\operatorname{Gal}(L/K)$.
+	\end{statement}
+	\begin{proof}
+		Если $x, y \in L^H$, $\sigma \in H$, то $\sigma(x \pm y) = x \pm y$, $\sigma(xy) = xy$, $\sigma(x^{-1}) = \sigma(x)^{-1} = x^{-1}$ при $x \ne 0$, и $\sigma(0) = 0$, $\sigma(1) = 1$. Остальное очевидно: автоморфизм, тождественный на $F \supset K$, тождествен и на $K$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:artin}
+		Пусть $G$~--- конечная подгруппа $\operatorname{Aut}(L)$, $F = L^G$. Тогда $[L:F] \leqslant |G|$.
+	\end{theorem}
+	\begin{proof}
+		Пусть $G = \{\sigma_1, \ldots, \sigma_n\}$, $\sigma_1 = \operatorname{id}$. Допустим, что $w_1, \ldots, w_{n+1} \in L$ линейно независимы над $F$. Рассмотрим систему
+		\[
+		\sum_{l=1}^{n+1} \sigma_i(w_l)\,x_l = 0, \qquad i = 1, \ldots, n.
+		\]
+		В ней $n$ уравнений и $n+1$ неизвестных, поэтому есть ненулевое решение в $L^{n+1}$. Выберем ненулевое решение с минимальным числом ненулевых координат; перенумеровав $w_l$, считаем, что ненулевые координаты~--- первые $k$, и, разделив на $x_k$, получаем решение $d = (d_1, \ldots, d_{k-1}, 1, 0, \ldots, 0)$.
+
+		Применим $\sigma_j$ к $i$-му уравнению для $d$: $\sum_{l} \sigma_j\sigma_i(w_l)\,\sigma_j(d_l) = 0$. Когда $i$ пробегает $1, \ldots, n$, элемент $\sigma_j\sigma_i$ пробегает всю группу $G$, то есть это та же система. Значит, $\bigl(\sigma_j(d_1), \ldots, \sigma_j(d_{k-1}), 1, 0, \ldots, 0\bigr)$~--- тоже решение. Разность двух решений~--- решение с менее чем $k$ ненулевыми координатами, поэтому она нулевая: $\sigma_j(d_l) = d_l$ для всех $j, l$, то есть $d_l \in L^G = F$.
+
+		Первое уравнение ($\sigma_1 = \operatorname{id}$) даёт $d_1w_1 + \ldots + d_{k-1}w_{k-1} + w_k = 0$ с коэффициентами из $F$~--- противоречие с линейной независимостью $w_l$ над $F$.
+	\end{proof}
+
+	\begin{theorem}[Артина о неподвижных элементах]\label{thm:fixed-field-galois}
+		Пусть $H$~--- конечная подгруппа $\operatorname{Aut}(L)$ и $K = L^H$. Тогда
+		\[
+		\operatorname{Gal}(L/K) = H \qquad \text{и} \qquad [L:K] = |H|.
+		\]
+	\end{theorem}
+	\begin{proof}
+		Каждый $\sigma \in H$ тождествен на $K = L^H$, поэтому $H \subset \operatorname{Gal}(L/K)$. По теореме~\ref{thm:artin} $[L:K] \leqslant |H|$, а по следствию~\ref{cor:aut-count-bound} $|\operatorname{Gal}(L/K)| \leqslant [L:K]$. Итак,
+		\[
+		|H| \leqslant |\operatorname{Gal}(L/K)| \leqslant [L:K] \leqslant |H|,
+		\]
+		все неравенства~--- равенства, и $H = \operatorname{Gal}(L/K)$ (подмножество той же конечной мощности).
+	\end{proof}
+
+	\begin{corollary}\label{cor:artin-galois}
+		В условиях теоремы Артина расширение $L/L^H$~--- расширение Галуа (нормальное и сепарабельное).
+	\end{corollary}
+	\begin{proof}
+		Конечность~--- теорема~\ref{thm:artin}. Пусть $\alpha \in L$, и $\alpha = \alpha_1, \ldots, \alpha_r$~--- все \emph{различные} элементы вида $\sigma(\alpha)$, $\sigma \in H$ (орбита $\alpha$). Положим $g(x) := (x - \alpha_1)\cdots(x - \alpha_r)$. Любой $\tau \in H$ переставляет орбиту ($\tau\sigma(\alpha)$~--- снова элемент орбиты, а $\tau$ инъективен), поэтому коэффициенты $g$ (элементарные симметрические многочлены от $\alpha_i$) неподвижны относительно $H$: $g \in L^H[x]$. Минимальный многочлен $\alpha$ над $L^H$ делит $g$, а $g$ раскладывается над $L$ и не имеет кратных корней. Значит, $\alpha$ сепарабелен, и его минимальный многочлен раскладывается над $L$.
+	\end{proof}
+
+	\begin{corollary}[критерий расширения Галуа]\label{cor:galois-criterion}
+		Для конечного расширения $L/K$ с $G = \operatorname{Gal}(L/K)$ равносильны:
+		\begin{enumerate}
+			\item[(1)] $L/K$ нормально и сепарабельно;
+			\item[(2)] $|G| = [L:K]$;
+			\item[(3)] $L^G = K$.
+		\end{enumerate}
+	\end{corollary}
+	\begin{proof}
+		(1)~$\Rightarrow$~(2)~--- теорема~\ref{thm:galois-order}. (2)~$\Rightarrow$~(3): $K \subset L^G$, по теореме Артина $[L:L^G] = |G| = [L:K]$, откуда $[L^G:K] = 1$ (теорема~\ref{thm:tower}). (3)~$\Rightarrow$~(1)~--- следствие~\ref{cor:artin-galois}.
+	\end{proof}
+
+	\section{Основная теорема теории Галуа}
+
+	\begin{theorem}[основная теорема теории Галуа]\label{thm:galois-fundamental}
+		Пусть $L/K$~--- расширение Галуа, $G = \operatorname{Gal}(L/K)$. Тогда:
+		\begin{enumerate}
+			\item отображения $H \mapsto L^H$ и $F \mapsto \operatorname{Gal}(L/F)$ взаимно обратны и задают биекцию между подгруппами $H < G$ и промежуточными полями $K \subset F \subset L$;
+			\item соответствие обращает включения: $H_1 < H_2 \Leftrightarrow L^{H_2} \subset L^{H_1}$;
+			\item $[L:L^H] = |H|$ и $[L^H:K] = [G:H]$ (индекс подгруппы);
+			\item $H \vartriangleleft G$ $\Leftrightarrow$ расширение $L^H/K$ нормально;
+			\item если $H \vartriangleleft G$, то $\operatorname{Gal}(L^H/K) \cong G/H$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		\emph{1.} \emph{$H \mapsto L^H \mapsto \operatorname{Gal}(L/L^H)$.} По теореме Артина~\ref{thm:fixed-field-galois} $\operatorname{Gal}(L/L^H) = H$.
+
+		\emph{$F \mapsto \operatorname{Gal}(L/F) \mapsto F' := L^{\operatorname{Gal}(L/F)}$.} Ясно, что $F \subset F'$. Расширение $L/F$~--- расширение Галуа: нормально по теореме~\ref{thm:normal-tower}, сепарабельно по заметке~\ref{note:sep-sub}. По критерию~\ref{cor:galois-criterion} (п.~(3)) для расширения $L/F$ получаем $F' = L^{\operatorname{Gal}(L/F)} = F$.
+
+		\emph{2.} Если $H_1 < H_2$, то элемент, неподвижный относительно $H_2$, неподвижен и относительно $H_1$: $L^{H_2} \subset L^{H_1}$. Если $F_1 \subset F_2$, то автоморфизм, тождественный на $F_2$, тождествен на $F_1$: $\operatorname{Gal}(L/F_2) < \operatorname{Gal}(L/F_1)$. С учётом п.~1 получаем равносильность.
+
+		\emph{3.} $[L:L^H] = |H|$~--- теорема Артина. $[L:K] = |G|$ (теорема~\ref{thm:galois-order}), и по теореме~\ref{thm:tower} $[L^H:K] = \dfrac{|G|}{|H|} = [G:H]$ (теорема Лагранжа).
+
+		\emph{4}~--- теорема~\ref{thm:galois-normal-subgroup}, \emph{5}~--- теорема~\ref{thm:galois-quotient} ниже.
+	\end{proof}
+
+	\begin{definition}[Сопряжённые подполя]
+		Пусть $K \subset F \subset L$, $\sigma \in \operatorname{Gal}(L/K)$. Поле $\sigma(F)$ называется \emph{сопряжённым} к $F$.
+	\end{definition}
+
+	\begin{statement}\label{stat:conjugate-subgroup}
+		Если $H = \operatorname{Gal}(L/F)$ и $\sigma \in \operatorname{Gal}(L/K)$, то $\operatorname{Gal}\bigl(L/\sigma(F)\bigr) = \sigma H \sigma^{-1}$.
+	\end{statement}
+	\begin{proof}
+		Пусть $h \in H$, $x' = \sigma(x) \in \sigma(F)$, $x \in F$. Тогда $\sigma h \sigma^{-1}(x') = \sigma(h(x)) = \sigma(x) = x'$, то есть $\sigma H \sigma^{-1} \subset \operatorname{Gal}\bigl(L/\sigma(F)\bigr)$. Применив это к полю $\sigma(F)$ и автоморфизму $\sigma^{-1}$, получаем $\sigma^{-1}\operatorname{Gal}\bigl(L/\sigma(F)\bigr)\sigma \subset H$~--- обратное включение.
+	\end{proof}
+
+	\begin{theorem}[нормальные подгруппы и нормальные подрасширения]\label{thm:galois-normal-subgroup}
+		Пусть $L/K$~--- расширение Галуа, $G = \operatorname{Gal}(L/K)$, $H < G$, $F = L^H$. Тогда $H \vartriangleleft G$ $\Leftrightarrow$ $F/K$ нормально.
+	\end{theorem}
+	\begin{proof}
+		По основной теореме $H = \operatorname{Gal}(L/F)$. $H \vartriangleleft G \Leftrightarrow \sigma H \sigma^{-1} = H$ для всех $\sigma \in G$, а по утверждению~\ref{stat:conjugate-subgroup} и биективности соответствия Галуа это равносильно тому, что $\sigma(F) = F$ для всех $\sigma \in G$.
+
+		\emph{($\Rightarrow$)} Пусть $x \in F$, $f$~--- минимальный многочлен $x$ над $K$, $x_i \in L$~--- любой его корень ($f$ раскладывается над $L$ по нормальности). По утверждению~\ref{stat:transitive} есть $\sigma \in G$ с $\sigma(x) = x_i$, и $x_i \in \sigma(F) = F$. Значит, $f$ раскладывается над $F$.
+
+		\emph{($\Leftarrow$)} Пусть $F/K$ нормально, $\sigma \in G$. Тогда $\sigma|_F: F \to L$~--- мономорфизм, тождественный на $K$, и по теореме~\ref{thm:normal-equivalent} (п.~(2) при $E = L$) $\sigma(F) = F$. Значит, $H \vartriangleleft G$.
+	\end{proof}
+
+	\begin{theorem}[группа Галуа нормального подрасширения]\label{thm:galois-quotient}
+		Пусть $L/K$~--- расширение Галуа, $G = \operatorname{Gal}(L/K)$, $H \vartriangleleft G$, $F = L^H$. Тогда отображение ограничения
+		\[
+		r: G \to \operatorname{Gal}(F/K), \qquad \sigma \mapsto \sigma|_F,
+		\]
+		--- сюръективный гомоморфизм с ядром $H$; следовательно, $\operatorname{Gal}(F/K) \cong G/H$.
+	\end{theorem}
+	\begin{proof}
+		\emph{Корректность.} $F/K$ нормально (теорема~\ref{thm:galois-normal-subgroup}), поэтому $\sigma(F) = F$ (теорема~\ref{thm:normal-equivalent}, п.~(2)), и $\sigma|_F$~--- автоморфизм $F$, тождественный на $K$. Очевидно, $(\sigma\tau)|_F = \sigma|_F \circ \tau|_F$.
+
+		\emph{Ядро:} $\sigma|_F = \operatorname{id} \Leftrightarrow \sigma \in \operatorname{Gal}(L/F) = H$.
+
+		\emph{Сюръективность.} По теореме о гомоморфизме $|r(G)| = |G|/|H| = [F:K]$ (основная теорема, п.~3), а $|\operatorname{Gal}(F/K)| \leqslant [F:K]$ (теорема~\ref{thm:gal-ineq}). Значит, $r(G) = \operatorname{Gal}(F/K)$, и $\operatorname{Gal}(F/K) \cong G/\ker r = G/H$.
+	\end{proof}
+
+	\begin{example}[поле разложения $x^3 - 2$]
+		Пусть $\alpha = \sqrt[3]2$, $\omega = -\frac12 + \frac{\sqrt3}{2}i$, $L = \mathbb{Q}(\alpha, \omega\alpha, \omega^2\alpha) = \mathbb{Q}(\alpha, \omega)$~--- поле разложения $x^3 - 2$. Тогда $[\mathbb{Q}(\alpha):\mathbb{Q}] = 3$, $\omega \notin \mathbb{R} \supset \mathbb{Q}(\alpha)$~--- корень $x^2 + x + 1$, поэтому $[L:\mathbb{Q}] = 3 \cdot 2 = 6$. По следствию~\ref{cor:gal-in-Sn} $G = \operatorname{Gal}(L/\mathbb{Q})$ вкладывается в $S_3$, а $|G| = 6$, значит, $G \cong S_3$ (переставляет корни $\alpha_1 = \alpha$, $\alpha_2 = \omega\alpha$, $\alpha_3 = \omega^2\alpha$ всеми способами).
+
+		Подгруппы $S_3$ и соответствующие поля:
+		\begin{itemize}
+			\item $\{e\} \leftrightarrow L$, $\quad S_3 \leftrightarrow \mathbb{Q}$;
+			\item $\langle (2\,3) \rangle \leftrightarrow \mathbb{Q}(\alpha)$, $\ \langle (1\,3) \rangle \leftrightarrow \mathbb{Q}(\omega\alpha)$, $\ \langle (1\,2) \rangle \leftrightarrow \mathbb{Q}(\omega^2\alpha)$~--- поля степени $3 = [S_3 : \langle (i\,j) \rangle]$; например, $(2\,3)$ (это комплексное сопряжение) неподвижен на $\alpha$, а $[L:L^{\langle (2\,3)\rangle}] = 2 = [L:\mathbb{Q}(\alpha)]$. Эти подгруппы не нормальны, и поля сопряжены и не нормальны над $\mathbb{Q}$;
+			\item $A_3 = \langle (1\,2\,3) \rangle \leftrightarrow \mathbb{Q}(\omega)$: для $\sigma = (1\,2\,3)$ имеем $\sigma(\omega) = \dfrac{\sigma(\omega\alpha)}{\sigma(\alpha)} = \dfrac{\omega^2\alpha}{\omega\alpha} = \omega$, и $[\mathbb{Q}(\omega):\mathbb{Q}] = 2 = [S_3:A_3]$. Подгруппа $A_3 \vartriangleleft S_3$, и $\mathbb{Q}(\omega)/\mathbb{Q}$ нормально, $\operatorname{Gal}(\mathbb{Q}(\omega)/\mathbb{Q}) \cong S_3/A_3 \cong \mathbb{Z}_2$.
+		\end{itemize}
+	\end{example}
+
+	\begin{example}
+		Для бесконечных расширений теория не работает: $\operatorname{Gal}(\mathbb{R}/\mathbb{Q}) = \{e\}$ (автоморфизм $\mathbb{R}$ переводит квадраты в квадраты, то есть сохраняет порядок, и тождествен на плотном $\mathbb{Q}$), хотя $\mathbb{R}^{\{e\}} = \mathbb{R} \ne \mathbb{Q}$.
+	\end{example}
+
+	\section{Неразрешимость удвоения куба и трисекции угла}
+
+	Построения ведутся циркулем и линейкой, исходно даны точки $(0, 0)$ и $(1, 0)$. Разрешается проводить прямую через две построенные точки и окружность с центром в построенной точке и радиусом, равным расстоянию между двумя построенными точками; новые точки~--- точки пересечения построенных прямых и окружностей. Число $r$ \emph{построимо}, если построима точка $(r, 0)$ (эквивалентно~--- отрезок длины $|r|$).
+
+	\begin{statement}\label{stat:constructible}
+		Пусть координаты всех уже построенных точек лежат в поле $K \supset \mathbb{Q}$, $K \subset \mathbb{R}$. Тогда координаты новой точки лежат в поле $K(\sqrt{D})$ для некоторого $D \in K$, $D \geqslant 0$; при этом $[K(\sqrt D):K] \leqslant 2$.
+
+		Следовательно, координаты любой построимой точки лежат в поле $L$, получающемся башней
+		\[
+		\mathbb{Q} = K_0 \subset K_1 \subset \ldots \subset K_m = L, \qquad [K_{i+1} : K_i] \leqslant 2,
+		\]
+		и $[L:\mathbb{Q}] = 2^k$. А степень любого построимого числа над $\mathbb{Q}$~--- степень двойки.
+	\end{statement}
+	\begin{proof}
+		Прямая через $(x_1, y_1)$, $(x_2, y_2)$ с координатами из $K$ задаётся уравнением $ax + by + c = 0$, $a, b, c \in K$ (например, $a = y_2 - y_1$, $b = x_1 - x_2$). Окружность~--- уравнением $x^2 + y^2 + dx + ey + g = 0$, $d, e, g \in K$ (квадрат радиуса $(x_3-x_4)^2 + (y_3-y_4)^2 \in K$).
+		\begin{enumerate}
+			\item Две прямые: линейная система с коэффициентами из $K$, решение по формулам Крамера лежит в $K$.
+			\item Прямая и окружность: выразив из уравнения прямой одну координату через другую (например, $y = -\frac{ax + c}{b}$ при $b \ne 0$) и подставив в уравнение окружности, получаем квадратное уравнение над $K$; его корни лежат в $K(\sqrt D)$, $D$~--- дискриминант. Вторая координата выражается через первую линейно.
+			\item Две окружности: вычитая уравнения, получаем прямую $(d_1 - d_2)x + (e_1 - e_2)y + (g_1 - g_2) = 0$ (при разных центрах), и всё сводится к п.~2.
+		\end{enumerate}
+		Если $\sqrt D \in K$, то $K(\sqrt D) = K$, иначе $[K(\sqrt D):K] = 2$. Применяя это к каждому шагу построения, получаем башню, а по следствию~\ref{cor:tower-divides} $[L:\mathbb{Q}] = 2^k$. Если $r$ построимо, то $\mathbb{Q} \subset \mathbb{Q}(r) \subset L$, и $[\mathbb{Q}(r):\mathbb{Q}]$ делит $2^k$.
+	\end{proof}
+
+	\begin{theorem}[невозможность удвоения куба]
+		По ребру единичного куба нельзя построить ребро куба вдвое большего объёма, то есть отрезок длины $\sqrt[3]{2}$.
+	\end{theorem}
+	\begin{proof}
+		По примеру~\ref{ex:cbrt2} $[\mathbb{Q}(\sqrt[3]{2}):\mathbb{Q}] = 3$~--- не степень двойки. По утверждению~\ref{stat:constructible} $\sqrt[3]2$ не построимо (иначе $3 \mid 2^k$).
+	\end{proof}
+
+	\begin{theorem}[невозможность трисекции угла]
+		Угол $60^\circ$ (построимый) нельзя разделить на три равные части циркулем и линейкой.
+	\end{theorem}
+	\begin{proof}
+		Угол $60^\circ$ построим (равносторонний треугольник на отрезке $[0, 1]$). Если бы мы построили угол $20^\circ$ с вершиной в $(0, 0)$, отложенный от оси абсцисс, то пересечение его стороны с единичной окружностью дало бы точку $(\cos 20^\circ, \sin 20^\circ)$, а опустив перпендикуляр на ось,~--- число $\alpha = \cos 20^\circ$.
+
+		Из $\cos 3x + i\sin 3x = (\cos x + i\sin x)^3$ получаем $\cos 3x = 4\cos^3 x - 3\cos x$. При $x = 20^\circ$:
+		\[
+		\frac{1}{2} = 4\alpha^3 - 3\alpha \quad \Longrightarrow \quad 8\alpha^3 - 6\alpha - 1 = 0.
+		\]
+		Многочлен $8x^3 - 6x - 1$ неприводим над $\mathbb{Q}$: он кубический, а рациональных корней нет (кандидаты $\pm 1, \pm\frac12, \pm\frac14, \pm\frac18$ не подходят). Значит, $[\mathbb{Q}(\alpha):\mathbb{Q}] = 3$~--- не степень двойки, и $\alpha$ не построимо (утверждение~\ref{stat:constructible}).
+	\end{proof}
+
+	\begin{note}
+		Отдельные углы (например, $90^\circ$) делятся на три части; теорема утверждает, что \emph{общего} способа трисекции нет.
+	\end{note}
+
+	\section{Разрешимые группы}
+
+	\begin{definition}[Коммутатор, коммутант]
+		Пусть $G$~--- группа, $x, y \in G$. \emph{Коммутатор} $[x, y] := xyx^{-1}y^{-1}$; заметим, что $[x, y]^{-1} = [y, x]$. \emph{Коммутант} $[G, G]$~--- подгруппа, порождённая всеми коммутаторами, то есть множество всевозможных произведений коммутаторов.
+	\end{definition}
+
+	\begin{theorem}[свойства коммутанта]\label{thm:commutant}
+		\begin{enumerate}
+			\item $[G, G] \vartriangleleft G$;
+			\item $G/[G, G]$~--- абелева;
+			\item если $H \vartriangleleft G$ и $G/H$ абелева, то $H \supset [G, G]$;
+			\item если $\varphi: G \to Q$~--- сюръективный гомоморфизм, то $\varphi([G, G]) = [Q, Q]$; если $H < G$, то $[H, H] \subset [G, G]$.
+		\end{enumerate}
+	\end{theorem}
+	\begin{proof}
+		\emph{1.} Сопряжение $g \mapsto \alpha g\alpha^{-1}$~--- гомоморфизм, и $\alpha[x, y]\alpha^{-1} = [\alpha x\alpha^{-1}, \alpha y\alpha^{-1}]$. Значит, сопряжённый к произведению коммутаторов~--- снова произведение коммутаторов.
+
+		\emph{2.} $(xy)(yx)^{-1} = xyx^{-1}y^{-1} \in [G, G]$, поэтому $xy[G, G] = yx[G, G]$.
+
+		\emph{3.} Из $xH \cdot yH = yH \cdot xH$ следует $xyx^{-1}y^{-1} \in H$. Подгруппа $H$ содержит все коммутаторы, а значит, и порождённую ими подгруппу.
+
+		\emph{4.} $\varphi([x, y]) = [\varphi(x), \varphi(y)]$, а по сюръективности любые $u, v \in Q$ имеют вид $\varphi(x), \varphi(y)$. Второе утверждение очевидно.
+	\end{proof}
+
+	\begin{definition}[Разрешимая группа]\label{def:solvable}
+		Группа $G$ называется \emph{разрешимой}, если существует цепочка подгрупп
+		\[
+		\{ e \} = H_1 \vartriangleleft H_2 \vartriangleleft \ldots \vartriangleleft H_k = G,
+		\]
+		в которой все факторы $H_{i+1}/H_i$ абелевы.
+	\end{definition}
+
+	\begin{definition}[Ряд коммутантов]
+		$G^{(0)} := G$, $G^{(i+1)} := [G^{(i)}, G^{(i)}]$. По теореме~\ref{thm:commutant} $G^{(i+1)} \vartriangleleft G^{(i)}$ и $G^{(i)}/G^{(i+1)}$ абелева.
+	\end{definition}
+
+	\begin{theorem}[критерий разрешимости]\label{thm:solvable-derived}
+		$G$ разрешима $\Leftrightarrow$ $G^{(k)} = \{e\}$ для некоторого $k$.
+	\end{theorem}
+	\begin{proof}
+		($\Leftarrow$) Цепочка $\{e\} = G^{(k)} \vartriangleleft G^{(k-1)} \vartriangleleft \ldots \vartriangleleft G^{(0)} = G$ подходит.
+
+		($\Rightarrow$) Пусть дана цепочка из определения~\ref{def:solvable}. Докажем индукцией, что $G^{(i)} \subset H_{k-i}$. При $i = 0$ это $G \subset H_k$. Если $G^{(i)} \subset H_{k-i}$, то $G^{(i+1)} = [G^{(i)}, G^{(i)}] \subset [H_{k-i}, H_{k-i}] \subset H_{k-i-1}$ по теореме~\ref{thm:commutant} (п.~4 и п.~3, так как $H_{k-i}/H_{k-i-1}$ абелева). При $i = k-1$ получаем $G^{(k-1)} \subset H_1 = \{e\}$.
+	\end{proof}
+
+	\begin{corollary}\label{cor:solvable-closed}
+		\begin{enumerate}
+			\item Абелевы группы разрешимы ($G^{(1)} = \{e\}$).
+			\item Подгруппа разрешимой группы разрешима: $H^{(i)} \subset G^{(i)}$.
+			\item Факторгруппа (гомоморфный образ) разрешимой группы разрешима: $\varphi(G^{(i)}) = \varphi(G)^{(i)}$ по теореме~\ref{thm:commutant} (п.~4).
+		\end{enumerate}
+	\end{corollary}
+
+	\begin{lemma}[измельчение цепочки]\label{lem:prime-chain}
+		Если конечная группа $G$ разрешима, то существует цепочка
+		\[
+		G = K_0 \vartriangleright K_1 \vartriangleright \ldots \vartriangleright K_s = \{e\},
+		\]
+		в которой каждый фактор $K_j/K_{j+1}$~--- циклическая группа простого порядка.
+	\end{lemma}
+	\begin{proof}
+		\emph{Шаг 1: конечная абелева группа $A$.} Индукция по $|A|$. Если $A \ne \{e\}$, возьмём $a \ne e$, $\operatorname{ord}(a) = m$, простое $p \mid m$; тогда $c := a^{m/p}$ имеет порядок $p$, и $C := \langle c \rangle \cong \mathbb{Z}_p$. По предположению индукции для $A/C$ есть цепочка $A/C = B_0 \supset \ldots \supset B_t = \{e\}$ с факторами простого порядка. Пусть $\pi: A \to A/C$, $A_j := \pi^{-1}(B_j)$. Композиция $A_j \to B_j \to B_j/B_{j+1}$ сюръективна с ядром $A_{j+1}$, поэтому $A_j/A_{j+1} \cong B_j/B_{j+1}$. Цепочка $A = A_0 \supset \ldots \supset A_t = C \supset \{e\}$~--- искомая (в абелевой группе все подгруппы нормальны).
+
+		\emph{Шаг 2: общий случай.} По теореме~\ref{thm:solvable-derived} $G = G^{(0)} \vartriangleright \ldots \vartriangleright G^{(k)} = \{e\}$, факторы $A = G^{(i)}/G^{(i+1)}$ абелевы. Для каждого $i$ возьмём цепочку $A = A_0 \supset \ldots \supset A_t = \{e\}$ из шага~1 и её прообразы $K_j \subset G^{(i)}$ при проекции $\pi: G^{(i)} \to A$. Как и выше, $K_j \to A_j/A_{j+1}$~--- сюръективный гомоморфизм с ядром $K_{j+1}$, поэтому $K_{j+1} \vartriangleleft K_j$ и $K_j/K_{j+1} \cong A_j/A_{j+1}$. Вставив эти цепочки между $G^{(i)}$ и $G^{(i+1)}$, получаем искомую.
+	\end{proof}
+
+	\section{Сведение задачи о разрешимости в радикалах к теории Галуа}
+
+	Всюду в этом разделе поля~--- подполя $\mathbb{C}$ (в частности, $\operatorname{char} = 0$, и все конечные расширения сепарабельны; нормальное конечное расширение~--- расширение Галуа).
+
+	\begin{definition}[Радикальное расширение, разрешимость в радикалах]\label{def:radical}
+		Башня полей
+		\[
+		\mathbb{Q} = K_0 \subset K_1 \subset \ldots \subset K_m \subset \mathbb{C}, \qquad K_{i+1} = K_i(a_i), \quad a_i^{n_i} \in K_i \ (n_i \in \mathbb{N}),
+		\]
+		называется \emph{радикальной}, а $K_m$~--- \emph{радикальным расширением} $\mathbb{Q}$. Уравнение $f(x) = 0$, $f \in \mathbb{Q}[x]$, \emph{разрешимо в радикалах}, если все корни $f$ лежат в некотором радикальном расширении, то есть поле разложения $L$ многочлена $f$ содержится в некотором $K_m$.
+	\end{definition}
+
+	\begin{note}
+		Это формализация слов <<корни выражаются через коэффициенты с помощью $+, -, \cdot, :$ и извлечения корней>>: каждое извлечение корня $\sqrt[n_i]{\,\cdot\,}$ из уже полученного выражения~--- это присоединение $a_i$ с $a_i^{n_i} \in K_i$.
+	\end{note}
+
+	\begin{lemma}[присоединение корней из единицы]\label{lem:roots-of-unity}
+		Пусть $\varepsilon = \cos\dfrac{2\pi}{N} + i\sin\dfrac{2\pi}{N}$. Тогда $\mathbb{Q}(\varepsilon)/\mathbb{Q}$~--- расширение Галуа с абелевой группой Галуа.
+	\end{lemma}
+	\begin{proof}
+		Корни $x^N - 1$~--- это $1, \varepsilon, \ldots, \varepsilon^{N-1}$, поэтому $\mathbb{Q}(\varepsilon)$~--- поле разложения $x^N - 1$, и оно нормально (теорема~\ref{thm:splitting-normal}). Для $\sigma \in \operatorname{Gal}(\mathbb{Q}(\varepsilon)/\mathbb{Q})$ элемент $\sigma(\varepsilon)$~--- корень $x^N - 1$ (теорема~\ref{thm:aut-root}), то есть $\sigma(\varepsilon) = \varepsilon^{k_\sigma}$. Тогда
+		\[
+		\sigma\tau(\varepsilon) = \sigma(\varepsilon^{k_\tau}) = \varepsilon^{k_\sigma k_\tau} = \tau\sigma(\varepsilon),
+		\]
+		а автоморфизм $\mathbb{Q}(\varepsilon) = \mathbb{Q}[\varepsilon]$ определяется значением на $\varepsilon$. Значит, $\sigma\tau = \tau\sigma$.
+	\end{proof}
+
+	\begin{lemma}[присоединение корня при наличии корней из единицы]\label{lem:kummer}
+		Пусть поле $F$ содержит $\zeta = \cos\dfrac{2\pi}{n} + i\sin\dfrac{2\pi}{n}$, $b^n = a \in F$. Тогда $F(b)/F$~--- расширение Галуа с абелевой группой Галуа.
+	\end{lemma}
+	\begin{proof}
+		Если $b = 0$, доказывать нечего. Корни $x^n - a$~--- это $b, b\zeta, \ldots, b\zeta^{n-1} \in F(b)$, поэтому $F(b)$~--- поле разложения $x^n - a$ над $F$, и оно нормально. Для $\sigma \in \operatorname{Gal}(F(b)/F)$ элемент $\sigma(b)$~--- корень $x^n - a$, то есть $\sigma(b) = b\zeta_\sigma$, где $\zeta_\sigma \in F$~--- некоторая степень $\zeta$. Так как $\zeta_\tau \in F$ неподвижен относительно $\sigma$,
+		\[
+		\sigma\tau(b) = \sigma(b\zeta_\tau) = b\zeta_\sigma\zeta_\tau = \tau\sigma(b),
+		\]
+		а автоморфизм $F(b) = F[b]$ над $F$ определяется значением на $b$. Значит, $\sigma\tau = \tau\sigma$.
+	\end{proof}
+
+	\begin{theorem}[разрешимость в радикалах $\Rightarrow$ разрешимость группы Галуа]\label{thm:radicals-to-solvable}
+		Пусть $f \in \mathbb{Q}[x]$, $L$~--- поле разложения $f$. Если уравнение $f(x) = 0$ разрешимо в радикалах, то группа $\operatorname{Gal}(L/\mathbb{Q})$ разрешима.
+	\end{theorem}
+	\begin{proof}
+		Пусть $\mathbb{Q} = K_0 \subset \ldots \subset K_m \supset L$~--- радикальная башня, $K_{i+1} = K_i(a_i)$, $a_i^{n_i} \in K_i$.
+
+		\emph{Шаг 1: делаем верх башни нормальным.} Пусть $N := n_0n_1\cdots n_{m-1}$, $\varepsilon = \cos\frac{2\pi}{N} + i\sin\frac{2\pi}{N}$, $g_i$~--- минимальный многочлен $a_i$ над $\mathbb{Q}$, и $M \subset \mathbb{C}$~--- поле разложения многочлена $(x^N - 1)\,g_0g_1\cdots g_{m-1}$ над $\mathbb{Q}$. Тогда $M/\mathbb{Q}$~--- расширение Галуа, $M \supset K_m \supset L$. Пусть $G = \operatorname{Gal}(M/\mathbb{Q}) = \{\sigma_1, \ldots, \sigma_r\}$.
+
+		\emph{Шаг 2: $M$~--- верх <<хорошей>> радикальной башни.} Построим башню: $F_0 = \mathbb{Q}$, $F_1 = \mathbb{Q}(\varepsilon)$, а дальше по очереди присоединяем
+		\[
+		\sigma_1(a_0), \ \sigma_1(a_1), \ \ldots, \ \sigma_1(a_{m-1}), \ \ \sigma_2(a_0), \ \ldots, \ \sigma_2(a_{m-1}), \ \ \ldots, \ \ \sigma_r(a_0), \ \ldots, \ \sigma_r(a_{m-1}),
+		\]
+		получая поля $F_1 \subset F_2 \subset \ldots \subset F_s$. Каждый шаг радикальный: для $b = \sigma_j(a_i)$
+		\[
+		b^{n_i} = \sigma_j(a_i^{n_i}) \in \sigma_j(K_i) = \mathbb{Q}\bigl(\sigma_j(a_0), \ldots, \sigma_j(a_{i-1})\bigr),
+		\]
+		а эти элементы уже присоединены. Поле $F_s \subset M$ содержит все корни $x^N - 1$ (степени $\varepsilon$) и все $\sigma(a_i)$, $\sigma \in G$,~--- а это все корни $g_i$ (утверждение~\ref{stat:transitive}). Значит, $F_s = M$.
+
+		\emph{Шаг 3: группа $G$ разрешима.} Пусть $H_j := \operatorname{Gal}(M/F_j)$; $H_0 = G$, $H_s = \{e\}$. Расширение $M/F_j$~--- расширение Галуа (теорема~\ref{thm:normal-tower}). Расширение $F_1/F_0$ нормально с абелевой группой (лемма~\ref{lem:roots-of-unity}); при $j \geqslant 1$ на шаге $F_j \subset F_{j+1} = F_j(b)$, $b^{n} \in F_j$, где $n \mid N$, поле $F_j$ содержит $\zeta = \varepsilon^{N/n}$, и по лемме~\ref{lem:kummer} $F_{j+1}/F_j$ нормально с абелевой группой. Применяя основную теорему (пп.~4,~5) к расширению Галуа $M/F_j$ и подгруппе $H_{j+1} = \operatorname{Gal}(M/F_{j+1})$, получаем
+		\[
+		H_{j+1} \vartriangleleft H_j, \qquad H_j/H_{j+1} \cong \operatorname{Gal}(F_{j+1}/F_j)~\text{--- абелева}.
+		\]
+		Цепочка $\{e\} = H_s \vartriangleleft H_{s-1} \vartriangleleft \ldots \vartriangleleft H_0 = G$ показывает, что $G$ разрешима.
+
+		\emph{Шаг 4.} $L/\mathbb{Q}$ нормально, $\mathbb{Q} \subset L \subset M$, поэтому по основной теореме (пп.~4,~5) $\operatorname{Gal}(L/\mathbb{Q}) \cong G/\operatorname{Gal}(M/L)$~--- факторгруппа разрешимой группы, она разрешима (следствие~\ref{cor:solvable-closed}).
+	\end{proof}
+
+	\begin{lemma}[резольвента Лагранжа]\label{lem:resolvent}
+		Пусть $E/F$~--- расширение Галуа, $\operatorname{Gal}(E/F) = \langle \sigma \rangle$~--- циклическая группа простого порядка $p$, и $F$ содержит $\zeta = \cos\frac{2\pi}{p} + i\sin\frac{2\pi}{p}$. Тогда $E = F(b)$ для некоторого $b$ с $b^p \in F$.
+	\end{lemma}
+	\begin{proof}
+		Автоморфизмы $\operatorname{id}, \sigma, \ldots, \sigma^{p-1}$ попарно различны, и по теореме Дедекинда~\ref{thm:dedekind} выражение
+		\[
+		b(x) := x + \zeta^{-1}\sigma(x) + \zeta^{-2}\sigma^2(x) + \ldots + \zeta^{-(p-1)}\sigma^{p-1}(x)
+		\]
+		не равно нулю тождественно. Выберем $x$ с $b := b(x) \ne 0$. Так как $\sigma(\zeta) = \zeta$ и $\sigma^p = \operatorname{id}$,
+		\[
+		\sigma(b) = \sigma(x) + \zeta^{-1}\sigma^2(x) + \ldots + \zeta^{-(p-1)}x = \zeta\bigl(\zeta^{-1}\sigma(x) + \zeta^{-2}\sigma^2(x) + \ldots + \zeta^{-p}x\bigr) = \zeta b.
+		\]
+		Тогда $\sigma(b^p) = \zeta^pb^p = b^p$, то есть $b^p \in E^{\operatorname{Gal}(E/F)} = F$ (следствие~\ref{cor:galois-criterion}). При этом $\sigma(b) = \zeta b \ne b$, то есть $b \notin F$. Так как $[E:F] = p$~--- простое, а $F \subsetneq F(b) \subset E$, получаем $F(b) = E$ (следствие~\ref{cor:tower-divides}).
+	\end{proof}
+
+	\begin{theorem}[разрешимость группы Галуа $\Rightarrow$ разрешимость в радикалах]\label{thm:solvable-to-radicals}
+		Пусть $f \in \mathbb{Q}[x]$, $L$~--- поле разложения $f$, и $G = \operatorname{Gal}(L/\mathbb{Q})$ разрешима. Тогда уравнение $f(x) = 0$ разрешимо в радикалах.
+	\end{theorem}
+	\begin{proof}
+		Пусть $n = |G|$, $\varepsilon = \cos\frac{2\pi}{n} + i\sin\frac{2\pi}{n}$, $L' = L(\varepsilon)$~--- поле разложения $f(x)(x^n - 1)$ над $\mathbb{Q}$ (а значит, и над $\mathbb{Q}(\varepsilon)$); $L'/\mathbb{Q}(\varepsilon)$~--- расширение Галуа. Положим $G' = \operatorname{Gal}(L'/\mathbb{Q}(\varepsilon))$.
+
+		\emph{$G'$ изоморфна подгруппе $G$.} Для $\tau \in G'$ имеем $\tau(L) = L$ ($L/\mathbb{Q}$ нормально, теорема~\ref{thm:normal-equivalent}), поэтому определён гомоморфизм $G' \to G$, $\tau \mapsto \tau|_L$. Он инъективен: если $\tau|_L = \operatorname{id}$, то $\tau$ тождествен на $L$ и на $\varepsilon$, то есть на $L' = L(\varepsilon)$. Значит, $G'$ разрешима (следствие~\ref{cor:solvable-closed}) и $|G'|$ делит $n$ (теорема Лагранжа).
+
+		\emph{Башня.} По лемме~\ref{lem:prime-chain} есть цепочка $G' = H_0 \vartriangleright H_1 \vartriangleright \ldots \vartriangleright H_s = \{e\}$, где $H_i/H_{i+1}$ циклическая простого порядка $p_i$, $p_i \mid |G'| \mid n$. Положим $F_i := L'^{H_i}$: $F_0 = \mathbb{Q}(\varepsilon)$, $F_s = L'$ (основная теорема для $L'/\mathbb{Q}(\varepsilon)$). Расширение $L'/F_i$~--- расширение Галуа с группой $H_i$, и так как $H_{i+1} \vartriangleleft H_i$, по основной теореме (пп.~4,~5) $F_{i+1}/F_i$ нормально и $\operatorname{Gal}(F_{i+1}/F_i) \cong H_i/H_{i+1}$~--- циклическая порядка $p_i$. Поле $F_i \supset \mathbb{Q}(\varepsilon)$ содержит $\varepsilon^{n/p_i} = \cos\frac{2\pi}{p_i} + i\sin\frac{2\pi}{p_i}$, и по лемме~\ref{lem:resolvent} $F_{i+1} = F_i(b_i)$, $b_i^{p_i} \in F_i$.
+
+		Итак, $\mathbb{Q} \subset \mathbb{Q}(\varepsilon) \subset F_1 \subset \ldots \subset F_s = L' \supset L$~--- радикальная башня ($\varepsilon^n = 1 \in \mathbb{Q}$), и все корни $f$ лежат в радикальном расширении.
+	\end{proof}
+
+	\begin{theorem}[критерий Галуа]\label{thm:radicals-solvable}
+		Пусть $f \in \mathbb{Q}[x]$, $L$~--- поле разложения $f$. Уравнение $f(x) = 0$ разрешимо в радикалах $\Leftrightarrow$ группа $\operatorname{Gal}(L/\mathbb{Q})$ разрешима.
+	\end{theorem}
+	\begin{proof}
+		Теоремы~\ref{thm:radicals-to-solvable} и~\ref{thm:solvable-to-radicals}.
+	\end{proof}
+
+	\begin{note}
+		Таким образом, вопрос о разрешимости уравнения в радикалах сводится к чисто групповому вопросу о разрешимости его группы Галуа. Для доказательства неразрешимости (ниже) нужно только направление <<$\Rightarrow$>> (теорема~\ref{thm:radicals-to-solvable}).
+	\end{note}
+
+	\section{Простота группы $A_n$ и неразрешимость $S_n$}
+
+	Напомним: $\operatorname{sgn}: S_n \to \{\pm 1\}$~--- гомоморфизм, транспозиция нечётна, цикл длины $k$ имеет знак $(-1)^{k-1}$, $A_n = \ker \operatorname{sgn} \vartriangleleft S_n$, $[S_n:A_n] = 2$. Произведение перестановок $\sigma\pi$~--- это $x \mapsto \sigma(\pi(x))$.
+
+	\begin{statement}[сопряжение цикла]\label{stat:conj-cycle}
+		$\sigma\,(a_1\,a_2\,\ldots\,a_k)\,\sigma^{-1} = \bigl(\sigma(a_1)\,\sigma(a_2)\,\ldots\,\sigma(a_k)\bigr)$; то есть $\sigma\tau\sigma^{-1}$ получается из цикловой записи $\tau$ заменой каждого $a$ на $\sigma(a)$.
+	\end{statement}
+	\begin{proof}
+		$\sigma\tau\sigma^{-1}(\sigma(a_i)) = \sigma(\tau(a_i)) = \sigma(a_{i+1})$, а если $\tau(a) = a$, то $\sigma\tau\sigma^{-1}(\sigma(a)) = \sigma(a)$.
+	\end{proof}
+
+	\begin{lemma}[тройные циклы]\label{lem:3-cycles}
+		\begin{enumerate}
+			\item Тройные циклы порождают $A_n$ ($n \geqslant 3$).
+			\item При $n \geqslant 5$ любые два тройных цикла сопряжены \emph{в $A_n$}.
+		\end{enumerate}
+	\end{lemma}
+	\begin{proof}
+		\emph{1.} Чётная перестановка~--- произведение чётного числа транспозиций, а пары транспозиций выражаются через тройные циклы:
+		\[
+		(a\,b)(b\,c) = (a\,b\,c), \qquad (a\,b)(c\,d) = (a\,b)(b\,c) \cdot (b\,c)(c\,d) = (a\,b\,c)(b\,c\,d).
+		\]
+
+		\emph{2.} По утверждению~\ref{stat:conj-cycle} $(a'\,b'\,c') = \pi(a\,b\,c)\pi^{-1}$ для любой $\pi \in S_n$ с $\pi(a) = a'$, $\pi(b) = b'$, $\pi(c) = c'$. Если $\pi$ нечётна, заменим её на $\pi(d\,e)$, где $d, e \notin \{a, b, c\}$ (они есть, так как $n \geqslant 5$): $(d\,e)$ коммутирует с $(a\,b\,c)$, и сопряжение не меняется, а $\pi(d\,e) \in A_n$.
+	\end{proof}
+
+	\begin{theorem}[простота $A_n$]\label{thm:an-simple}
+		При $n \geqslant 5$ группа $A_n$ простая (не имеет нормальных подгрупп, кроме $\{e\}$ и $A_n$).
+	\end{theorem}
+	\begin{proof}
+		Пусть $H \vartriangleleft A_n$, $H \ne \{e\}$. Выберем $\tau \in H$, $\tau \ne e$, с максимальным количеством неподвижных точек. Покажем, что $\tau$~--- тройной цикл.
+
+		Для $\sigma \in A_n$ элемент $\rho := \sigma\tau\sigma^{-1}\tau^{-1}$ лежит в $H$ ($\sigma\tau\sigma^{-1} \in H$ по нормальности). Так как $\rho(\tau(y)) = \sigma\tau\sigma^{-1}(y)$, перестановка $\rho$ сдвигает только точки $\tau(y)$ для тех $y$, на которых $\sigma\tau\sigma^{-1}$ и $\tau$ различаются. Если таких $y$ меньше, чем точек, сдвигаемых $\tau$, но хотя бы одно есть, то $\rho \ne e$ имеет больше неподвижных точек, чем $\tau$,~--- противоречие с выбором $\tau$. Перестановку $\sigma\tau\sigma^{-1}$ находим по утверждению~\ref{stat:conj-cycle}. Разберём случаи.
+		\begin{enumerate}
+			\item $\tau = (a_1 a_2 \ldots a_k)(\ldots)\ldots$, $k > 3$. Возьмём $\sigma = (a_1 a_2 a_3)$: $\sigma\tau\sigma^{-1} = (a_2 a_3 a_1 a_4 \ldots a_k)(\ldots)\ldots$ отличается от $\tau$ только в точках $a_1, a_3, a_k$. Значит, $\rho \ne e$ сдвигает не более $3$ точек, а $\tau$~--- не менее $4$.
+			\item $\tau = (a_1 a_2 a_3)(a_4 a_5 a_6)\ldots$. Возьмём $\sigma = (a_1 a_2 a_4)$: $\sigma\tau\sigma^{-1} = (a_2 a_4 a_3)(a_1 a_5 a_6)\ldots$ отличается от $\tau$ только в точках $a_1, a_2, a_3, a_4, a_6$. Значит, $\rho \ne e$ сдвигает не более $5$ точек, а $\tau$~--- не менее $6$.
+			\item $\tau = (a_1 a_2 a_3)(a_4 a_5)\ldots$, где остальные циклы~--- транспозиции. Тогда $\tau^2 = (a_1 a_3 a_2) \in H$ сдвигает $3$ точки, а $\tau$~--- не менее $5$.
+			\item $\tau = (a_1 a_2)(a_3 a_4)\ldots$~--- произведение независимых транспозиций (их чётное число, то есть не меньше двух). Так как $n \geqslant 5$, есть точка $a_5 \notin \{a_1, \ldots, a_4\}$; возьмём $\sigma = (a_1 a_2 a_5)$. Если $\tau(a_5) = a_5$, то $\sigma\tau\sigma^{-1} = (a_2 a_5)(a_3 a_4)\ldots$ отличается от $\tau$ только в $a_1, a_2, a_5$: $\rho$ сдвигает не более $3$ точек, а $\tau$~--- не менее $4$. Если же $\tau = (a_1 a_2)(a_3 a_4)(a_5 a_6)\ldots$, то $\sigma\tau\sigma^{-1} = (a_2 a_5)(a_3 a_4)(a_1 a_6)\ldots$ отличается от $\tau$ только в $a_1, a_2, a_5, a_6$: $\rho$ сдвигает не более $4$ точек, а $\tau$~--- не менее $6$. В обоих случаях $\rho \ne e$, так как $\sigma\tau\sigma^{-1}(a_1) \ne \tau(a_1)$.
+		\end{enumerate}
+		Случаи 1--4 исчерпывают все $\tau \ne e$, кроме одного тройного цикла, и в каждом из них получено противоречие. Значит, $\tau$~--- тройной цикл.
+
+		\emph{В $H$ есть тройной цикл $\Rightarrow$ $H = A_n$.} По нормальности $H$ и лемме~\ref{lem:3-cycles} (п.~2) $H$ содержит все тройные циклы, а они порождают $A_n$ (п.~1). Значит, $H = A_n$.
+	\end{proof}
+
+	\begin{theorem}[неразрешимость $S_n$]\label{thm:sn-unsolvable}
+		При $n \geqslant 5$: $[A_n, A_n] = A_n$, $[S_n, S_n] = A_n$, и группы $A_n$, $S_n$ неразрешимы.
+	\end{theorem}
+	\begin{proof}
+		$A_n$ неабелева при $n \geqslant 4$: $(1\,2\,3)(1\,2\,4) = (1\,3)(2\,4)$, а $(1\,2\,4)(1\,2\,3) = (1\,4)(2\,3)$. Поэтому $[A_n, A_n] \ne \{e\}$, а $[A_n, A_n] \vartriangleleft A_n$ (теорема~\ref{thm:commutant}). По простоте $A_n$ (теорема~\ref{thm:an-simple}) $[A_n, A_n] = A_n$.
+
+		$S_n/A_n$~--- группа порядка $2$, абелева, поэтому $[S_n, S_n] \subset A_n$ (теорема~\ref{thm:commutant}, п.~3). С другой стороны, $A_n = [A_n, A_n] \subset [S_n, S_n]$. Итак, $[S_n, S_n] = A_n$, и $S_n^{(k)} = A_n \ne \{e\}$ при всех $k \geqslant 1$. По теореме~\ref{thm:solvable-derived} $S_n$ и $A_n$ неразрешимы.
+	\end{proof}
+
+	\begin{note}
+		При $n \leqslant 4$ группа $S_n$ разрешима: $S_2 \cong \mathbb{Z}_2$; $\ S_3 \vartriangleright A_3 \vartriangleright \{e\}$, $A_3 \cong \mathbb{Z}_3$; $\ S_4 \vartriangleright A_4 \vartriangleright V_4 \vartriangleright \{e\}$, где $V_4 = \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$ нормальна (замкнута относительно сопряжения по утверждению~\ref{stat:conj-cycle}), $|A_4/V_4| = 3$, $V_4$ абелева. Это соответствует существованию формул Кардано и Феррари для уравнений степени $3$ и $4$.
+	\end{note}
+
+	\section{Неразрешимость уравнения пятой степени в радикалах}
+
+	\begin{lemma}[Коши]\label{lem:cauchy}
+		Если $G$~--- конечная группа и простое $p$ делит $|G|$, то в $G$ есть элемент порядка $p$.
+	\end{lemma}
+	\begin{proof}
+		Пусть $X = \{(g_1, \ldots, g_p) \in G^p \mid g_1g_2\cdots g_p = e\}$. Первые $p - 1$ элементов произвольны, а $g_p$ определяется однозначно, поэтому $|X| = |G|^{p-1}$ делится на $p$.
+
+		Циклический сдвиг $s: (g_1, \ldots, g_p) \mapsto (g_2, \ldots, g_p, g_1)$ переводит $X$ в $X$: $g_2\cdots g_pg_1 = g_1^{-1}(g_1\cdots g_p)g_1 = e$. Если $s^k(t) = t$ для некоторого $0 < k < p$, то, так как $\gcd(k, p) = 1$, некоторая степень $s^k$ равна $s$, и $s(t) = t$, то есть $t = (g, \ldots, g)$~--- постоянный набор. Поэтому для непостоянного $t$ наборы $t, s(t), \ldots, s^{p-1}(t)$ попарно различны, и $X$ разбивается на группы по $p$ непостоянных наборов и постоянные наборы $(g, \ldots, g)$ с $g^p = e$. Значит, число таких $g$ делится на $p$; одно из них $g = e$, поэтому есть хотя бы $p - 1 \geqslant 1$ элементов $g \ne e$ с $g^p = e$, то есть порядка $p$.
+	\end{proof}
+
+	\begin{lemma}\label{lem:sp-generators}
+		Пусть $p$ простое, подгруппа $G < S_p$ содержит $p$-цикл и транспозицию. Тогда $G = S_p$.
+	\end{lemma}
+	\begin{proof}
+		Пусть $\pi \in G$~--- $p$-цикл, $(a\,b) \in G$. Так как $\pi$~--- один цикл по всем точкам, $\pi^k(a) = b$ для некоторого $0 < k < p$. Порядок $\pi^k$ равен $p$ ($\gcd(k, p) = 1$), а элемент порядка $p$ в $S_p$~--- это $p$-цикл (длины циклов делят $p$ и не все равны $1$). Перенумеруем точки так, чтобы $\pi^k = (1\,2\,\ldots\,p)$; тогда $a = 1$, $b = 2$. По утверждению~\ref{stat:conj-cycle}
+		\[
+		(\pi^k)^j\,(1\,2)\,(\pi^k)^{-j} = (1 + j \ \ 2 + j) \in G, \qquad j = 0, \ldots, p - 2.
+		\]
+		Из соседних транспозиций получаются все: $(i\ \,j+1) = (j\ \,j+1)(i\,j)(j\ \,j+1)$ (утверждение~\ref{stat:conj-cycle}), индукция по $j > i$. Любая перестановка~--- произведение транспозиций, поэтому $G = S_p$.
+	\end{proof}
+
+	\begin{theorem}\label{thm:gal-s5}
+		Пусть $f(x) = x^5 - 4x + 2$, $L$~--- его поле разложения. Тогда $\operatorname{Gal}(L/\mathbb{Q}) \cong S_5$.
+	\end{theorem}
+	\begin{proof}
+		\emph{Неприводимость.} $f$ неприводим над $\mathbb{Q}$ по критерию Эйзенштейна при $p = 2$: $2 \mid -4, 2$, $\ 2 \nmid 1$, $\ 4 \nmid 2$. Значит, $f$ сепарабелен (следствие~\ref{cor:char0-separable}), и у него $5$ различных комплексных корней $\alpha_1, \ldots, \alpha_5$. По следствию~\ref{cor:gal-in-Sn} $G = \operatorname{Gal}(L/\mathbb{Q})$~--- подгруппа $S_5$ (перестановки корней).
+
+		\emph{В $G$ есть $5$-цикл.} $[\mathbb{Q}(\alpha_1):\mathbb{Q}] = 5$ (теорема~\ref{thm:Kalpha}) делит $[L:\mathbb{Q}] = |G|$ (следствие~\ref{cor:tower-divides}, теорема~\ref{thm:galois-order}). По лемме Коши~\ref{lem:cauchy} в $G$ есть элемент порядка $5$, а в $S_5$ это только $5$-циклы.
+
+		\emph{Ровно три вещественных корня.} $f(-2) = -22 < 0$, $f(0) = 2 > 0$, $f(1) = -1 < 0$, $f(2) = 26 > 0$, поэтому вещественных корней не меньше трёх. Производная $f'(x) = 5x^4 - 4$ имеет ровно два вещественных корня $\pm\sqrt[4]{4/5}$; если бы у $f$ было $\geqslant 4$ вещественных корня, то по теореме Ролля у $f'$ было бы $\geqslant 3$. Итак, вещественных корней ровно три, а два оставшихся невещественны и комплексно сопряжены.
+
+		\emph{В $G$ есть транспозиция.} Комплексное сопряжение $c(z) = \overline{z}$~--- автоморфизм $\mathbb{C}$, тождественный на $\mathbb{Q}$. Так как $L/\mathbb{Q}$ нормально, $c(L) = L$ (теорема~\ref{thm:normal-equivalent}, п.~(2)), и $c|_L \in G$. Оно оставляет на месте три вещественных корня и меняет местами два невещественных, то есть является транспозицией.
+
+		По лемме~\ref{lem:sp-generators} (при $p = 5$) $G = S_5$.
+	\end{proof}
+
+	\begin{theorem}[Абеля--Руффини]
+		Уравнение $x^5 - 4x + 2 = 0$ не разрешимо в радикалах. Следовательно, не существует общей формулы, выражающей корни уравнения пятой степени через его коэффициенты с помощью арифметических операций и извлечения корней.
+	\end{theorem}
+	\begin{proof}
+		По теореме~\ref{thm:gal-s5} группа Галуа поля разложения равна $S_5$, а $S_5$ неразрешима (теорема~\ref{thm:sn-unsolvable}). По теореме~\ref{thm:radicals-to-solvable} уравнение не разрешимо в радикалах. Если бы общая формула существовала, она давала бы выражение в радикалах и для корней этого уравнения.
+	\end{proof}
+
+	\begin{note}
+		Для любой степени $n \geqslant 5$ уравнение $x^{n-5}(x^5 - 4x + 2) = 0$ также не разрешимо в радикалах (часть его корней~--- корни $x^5 - 4x + 2$). Отдельные уравнения высших степеней (например, $x^5 - 2 = 0$) при этом могут быть разрешимы.
+	\end{note}
+
+\end{document}
